@@ -123,12 +123,11 @@ is written into the document, and the appointment page shows only the newest boo
 * **Facelets is not available.** Krazo removed `FaceletsViewEngine`
   ("Remove FaceletsViewEngine according to upcoming spec"), so JSP is the only engine in Krazo core.
   `krazo/examples/facelets` still exists, but no engine in Krazo core claims `.xhtml` views.
-* **Thymeleaf turns every error status into 200.** `ThymeleafViewEngine` calls
-  `response.flushBuffer()`. `ViewableWriter.MvcHttpServletResponse` didn't override it, so the
-  call commits the real servlet response before Jersey writes the controller's 404 or 400.
-  [`UncommittedResponse`](src/main/java/ducks/salon/engine/UncommittedResponse.java) works around
-  it. Fixed in Krazo by [eclipse-ee4j/krazo#453](https://github.com/eclipse-ee4j/krazo/pull/453) (merged); the
-  workaround can go once the salon builds against a `4.1.0-SNAPSHOT` that includes it.
+* **Thymeleaf turned every error status into 200.** `ThymeleafViewEngine` calls
+  `response.flushBuffer()`, and `ViewableWriter.MvcHttpServletResponse` didn't override it, so the
+  call committed the real servlet response before Jersey wrote the controller's 404 or 400.
+  Fixed in Krazo by [eclipse-ee4j/krazo#453](https://github.com/eclipse-ee4j/krazo/pull/453);
+  the salon needs a `4.1.0-SNAPSHOT` from 8 December 2026 or later (run `mvn -U` once).
 * **Render failures are silent.** Krazo wraps template errors in a 500 `ServerErrorException` and
   nothing reaches the log. [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java)
   logs the cause and shows a plain page.
