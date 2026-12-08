@@ -1,0 +1,33 @@
+{{> header}}
+{{#confirmation}}<div class="alert success">🦆 {{.}}</div>{{/confirmation}}
+<h1>The appointment book</h1>
+<p>{{appointments.size}} ducks in the book, newest first.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Duck</th><th>Treatment</th><th>Stylist</th><th>When</th><th>Feathers</th><th>Booked via</th></tr>
+    </thead>
+    <tbody>
+      {{#appointments}}
+        <tr>
+          <td>{{number}}</td>
+          <td>
+            <strong>{{duckName}}</strong>
+            <span class="sub">{{species}}{{#extraFluffy}} · extra fluffy ☁️{{/extraFluffy}}</span>
+            {{#withNotes}}<span class="sub">“{{notes}}”</span>{{/withNotes}}
+          </td>
+          <td>{{treatment.emoji}} {{treatment.name}}</td>
+          <td>{{stylist.name}}</td>
+          <td>{{day}}<span class="sub">{{slot}}</span></td>
+          <td>{{featherCount}}</td>
+          <td>{{bookedWith}}</td>
+        </tr>
+      {{/appointments}}
+      {{^appointments}}
+        <tr><td colspan="7">No ducks booked yet. The pond is quiet.</td></tr>
+      {{/appointments}}
+    </tbody>
+  </table>
+</div>
+<p><a class="button" href="{{base}}/book">Book another duck</a></p>
+{{> footer}}

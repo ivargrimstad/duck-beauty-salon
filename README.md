@@ -1,0 +1,138 @@
+# 🦆 Quack & Preen: a beauty salon for ducks
+
+A showcase for **Jakarta MVC 3.1** and **Eclipse Krazo 4.1**. Ducks can browse the treatment menu
+(Royal Feather Brushing, Webbed Foot Pedicure, Quack Voice Coaching, and more), book a session, and
+check the appointment book.
+
+You can render **every page with every view engine** that ships with Krazo and Krazo Extensions,
+and switch between them at runtime with one click.
+
+![Home page rendered by Thymeleaf](docs/home-thymeleaf.png)
+
+## Stack
+
+| Part | Version |
+|---|---|
+| Jakarta MVC API | `3.1.0-SNAPSHOT` (Central Portal snapshots) |
+| Eclipse Krazo (`krazo-jersey`, `krazo-core`) | `4.1.0-SNAPSHOT` (Central Portal snapshots) |
+| Krazo Extensions | `4.1.0-SNAPSHOT` (see *Building* below) |
+| Jakarta EE 12 APIs | REST 5.0.0-M1, CDI 5.0.0, Validation 4.0.0-M1, Servlet 6.2.0-M2, Tags 3.1.0-M2 |
+| Runtime | Eclipse GlassFish 9.0.0-M4 |
+| Java | 21 or newer (tested on 27) |
+
+## Running it
+
+```shell
+mvn -Pglassfish package
+```
+
+This one command:
+
+1. builds the WAR,
+2. downloads GlassFish 9.0.0-M4 into `./server` (first run only),
+3. removes the MVC 3.0 API and Krazo 4.0.2 jars that GlassFish bundles, so the snapshots in the
+   WAR are the ones that run. This is the same recipe Krazo's own TCK pipeline uses,
+4. starts the domain if it isn't running, and (re)deploys the app.
+
+Then open <http://localhost:8080/salon/>. Stop the server with `server/glassfish9/bin/asadmin stop-domain`.
+
+`scripts/smoke-test.sh` renders every page with every engine and books a duck through each
+engine's form.
+
+### Building
+
+Jakarta MVC and Krazo snapshots are published to the Central Portal snapshot repository, which the
+POM declares. **Krazo Extensions 4.1.0-SNAPSHOT is not published yet**, so install it locally
+first:
+
+```shell
+git clone https://github.com/eclipse-ee4j/krazo-extensions && cd krazo-extensions
+mvn install -DskipTests
+```
+
+## The challenge: switching engines at runtime
+
+Krazo picks a view engine by asking each `ViewEngine` CDI bean whether it `supports(view)`, which
+in practice means "by file extension". So a controller that returns `"home.jsp"` is wired to JSP.
+
+The salon's controllers return **logical** view names instead, such as `"home"`, and one extra view
+engine handles them:
+
+```
+Controller ─► "home" ─► Krazo: who supports "home"?
+                           └─► SwitchingViewEngine (supports names without an extension)
+                                 ├─ CurrentEngine: ?preview= ▸ session choice ▸ JSP
+                                 ├─ CommonModels: salon, nav, switcher, assets, CSRF field…
+                                 └─► delegates "pebble/home.peb" to PebbleViewEngine
+```
+
+* [`SwitchingViewEngine`](src/main/java/ducks/salon/engine/SwitchingViewEngine.java) uses only the
+  portable MVC SPI: `ViewEngine`, `ViewEngineContext` (wrapped to rename the view), and CDI.
+* [`EngineRegistry`](src/main/java/ducks/salon/engine/EngineRegistry.java) discovers engines the
+  same way Krazo does, as CDI beans (`Instance<ViewEngine>.handles()`). **Remove an extension
+  dependency from the POM and that engine disappears from the switcher.**
+* `?engine=pebble` on any URL switches for the session (`@SessionScoped`). `?preview=pebble` switches
+  for one request only; the backstage page uses it to show every engine side by side in iframes.
+* Each engine gets its own accent color, so you can see a switch happen. The footer shows
+  which template file rendered the page.
+
+## The engines
+
+Each engine's templates live in `src/main/webapp/WEB-INF/views/<engine>/` and use that engine's own
+idioms for layout, loops, and escaping:
+
+| Engine | From | Templates | Layout | Escaping |
+|---|---|---|---|---|
+| Jakarta Server Pages | krazo-core | `.jsp` | static `<%@ include %>` | `fn:escapeXml`, `mvc.encoders.html()` |
+| Thymeleaf | krazo-thymeleaf | `.html` | `th:replace` fragments | automatic (`th:text`) |
+| Apache FreeMarker | krazo-freemarker | `.ftl` | `<#macro page>` + `<#nested>` | `output_format="HTML"` |
+| Apache Velocity | krazo-velocity | `.vm` | `#parse`, `#macro` | `$esc.html()` helper |
+| Pebble | krazo-pebble | `.peb` | `{% extends %}` + blocks | automatic |
+| Jinja2 (Jinjava) | krazo-jinja2 | `.j2` | `{% extends %}` + blocks | `\|e` filter |
+| Handlebars | krazo-handlebars | `.hbs` | partials | automatic |
+| Mustache | krazo-mustache | `.mustache` | partials | automatic |
+| StringTemplate | krazo-stringtemplate | `.st` | templates + dynamic scoping | `format="xml-encode"` |
+| AsciiDoc | krazo-asciidoc | `.adoc` | passthrough blocks | Krazo encodes all values |
+
+**AsciiDoc** is a document format, not a template language. Krazo passes each model to Asciidoctor
+as a document attribute (`toString()`), so there are no loops and no property access.
+[`AsciiDocAttributes`](src/main/java/ducks/salon/engine/AsciiDocAttributes.java) flattens the models
+(`{salon-name}`, `{form-duckname}`, `{appointments-count}`) and adds flags for `ifdef::`
+(`available-pebble`, `form-treatment-mud-spa`). The AsciiDoc pages show what that allows: the menu
+is written into the document, and the appointment page shows only the newest booking.
+
+## Jakarta MVC features on display
+
+| Feature | Where |
+|---|---|
+| Static assets, `mvc.asset()` *(new in 3.1)* | `WEB-INF/assets/`, app mounted at `/` |
+| `jakarta.mvc.Viewable` from an `ExceptionMapper` *(new in 3.1)* | [`PondNotFoundMapper`](src/main/java/ducks/salon/web/PondNotFoundMapper.java): a 404 page in the active engine |
+| `@MvcBinding` + `BindingResult` | [`BookingForm`](src/main/java/ducks/salon/web/BookingForm.java): type *lots* as the feather count |
+| Bean Validation, custom constraint | [`@PondDay`](src/main/java/ducks/salon/web/PondDay.java): no Mondays (pond cleaning day) |
+| `@CsrfProtected` | `BookingController#submit` |
+| `@RedirectScoped`, `redirect:` | [`Flash`](src/main/java/ducks/salon/web/Flash.java), post/redirect/get |
+| `@UriRef` + `mvc.uri()` | JSP templates: `${mvc.uri('book', {'treatment': t.slug})}` |
+| MVC events | [`MvcEventJournal`](src/main/java/ducks/salon/engine/MvcEventJournal.java), shown on the backstage page |
+| Custom `ViewEngine` | `SwitchingViewEngine` |
+| Configuring a Krazo extension | [`JinjavaConfiguration`](src/main/java/ducks/salon/engine/JinjavaConfiguration.java): a CDI `@Alternative` `@ViewEngineConfig` producer |
+
+![Backstage](docs/backstage.png)
+
+## Things found while building it
+
+* **Facelets is not available.** Krazo removed `FaceletsViewEngine`
+  ("Remove FaceletsViewEngine according to upcoming spec"), so JSP is the only engine in Krazo core.
+  `krazo/examples/facelets` still exists, but no engine in Krazo core claims `.xhtml` views.
+* **Thymeleaf turns every error status into 200.** `ThymeleafViewEngine` calls
+  `response.flushBuffer()`. `ViewableWriter.MvcHttpServletResponse` didn't override it, so the
+  call commits the real servlet response before Jersey writes the controller's 404 or 400.
+  [`UncommittedResponse`](src/main/java/ducks/salon/engine/UncommittedResponse.java) works around
+  it. Fixed in Krazo by [eclipse-ee4j/krazo#453](https://github.com/eclipse-ee4j/krazo/pull/453) (merged); the
+  workaround can go once the salon builds against a `4.1.0-SNAPSHOT` that includes it.
+* **Render failures are silent.** Krazo wraps template errors in a 500 `ServerErrorException` and
+  nothing reaches the log. [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java)
+  logs the cause and shows a plain page.
+* The default Jinjava from krazo-jinja2 has no resource locator, so `{% extends %}` and
+  `{% include %}` don't work without a custom producer.
+* AsciiDoc: Asciidoctor reserves the `title` attribute, so the page title is exposed as `{page-title}`.
+* A `@Named("flash")` bean clashes with Mojarra's `flash` on GlassFish.

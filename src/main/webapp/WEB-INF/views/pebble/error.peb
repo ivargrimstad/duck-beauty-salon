@@ -1,0 +1,10 @@
+{% extends "/WEB-INF/views/pebble/layout.peb" %}
+{% block content %}
+  <section class="notfound">
+    <div class="big">🦆</div>
+    <h1>This pond is empty</h1>
+    <p>{{ errorMessage }}</p>
+    <p><code>{{ errorPath }}</code></p>
+    <p><a class="button" href="{{ base }}/">Back to the salon</a></p>
+  </section>
+{% endblock %}

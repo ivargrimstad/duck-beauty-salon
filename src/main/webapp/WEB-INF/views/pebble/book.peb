@@ -1,0 +1,87 @@
+{% extends "/WEB-INF/views/pebble/layout.peb" %}
+{# A Pebble macro per form field. Macros only see their arguments, so errors is passed in. #}
+{% macro select(name, options) %}
+  <select id="{{ name }}" name="{{ name }}">
+    {% for o in options %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{{ o.label }}</option>{% endfor %}
+  </select>
+{% endmacro %}
+{% macro error(errors, name) %}
+  {% if errors[name] is not null %}<span class="error">{{ errors[name] }}</span>{% endif %}
+{% endmacro %}
+{% macro css(errors, name, wide) %}field{% if wide %} wide{% endif %}{% if errors[name] is not null %} invalid{% endif %}{% endmacro %}
+
+{% block content %}
+  <h1>Book a preening session</h1>
+  {% if errorList is not empty %}
+    <div class="alert error">
+      <strong>Ruffled feathers!</strong> Please check the form:
+      <ul>{% for m in errorList %}<li>{{ m }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+  <div class="form-layout">
+    <form class="booking" method="post" action="{{ base }}/book">
+      <input type="hidden" name="{{ mvc.csrf.name }}" value="{{ mvc.csrf.token }}">
+
+      <div class="{{ css(errors, 'duckName', true) }}">
+        <label for="duckName">Your name</label>
+        <input type="text" id="duckName" name="duckName" value="{{ form.duckName }}" placeholder="e.g. Sir Quacks-a-Lot">
+        {{ error(errors, 'duckName') }}
+      </div>
+      <div class="{{ css(errors, 'species', false) }}">
+        <label for="species">Species</label>
+        {{ select('species', speciesOptions) }}
+        {{ error(errors, 'species') }}
+      </div>
+      <div class="{{ css(errors, 'stylist', false) }}">
+        <label for="stylist">Stylist</label>
+        {{ select('stylist', stylistOptions) }}
+        {{ error(errors, 'stylist') }}
+      </div>
+      <div class="{{ css(errors, 'treatment', true) }}">
+        <label for="treatment">Treatment</label>
+        {{ select('treatment', treatmentOptions) }}
+        {{ error(errors, 'treatment') }}
+      </div>
+      <div class="{{ css(errors, 'day', false) }}">
+        <label for="day">Day</label>
+        <input type="date" id="day" name="day" value="{{ form.day }}">
+        {{ error(errors, 'day') }}
+      </div>
+      <div class="{{ css(errors, 'slot', false) }}">
+        <label for="slot">Time</label>
+        {{ select('slot', slotOptions) }}
+        {{ error(errors, 'slot') }}
+      </div>
+      <div class="{{ css(errors, 'featherCount', false) }}">
+        <label for="featherCount">Feather count (roughly)</label>
+        <input type="text" id="featherCount" name="featherCount" value="{{ form.featherCount }}" inputmode="numeric">
+        <span class="hint">Most ducks have 10 000 to 12 000.</span>
+        {{ error(errors, 'featherCount') }}
+      </div>
+      <div class="field checkbox">
+        <input type="checkbox" id="extraFluffy" name="extraFluffy" value="true"{% if form.extraFluffy %} checked{% endif %}>
+        <label for="extraFluffy">Make it extra fluffy ☁️</label>
+      </div>
+      <div class="{{ css(errors, 'notes', true) }}">
+        <label for="notes">Notes for your stylist</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Left wing first, please.">{{ form.notes }}</textarea>
+        {{ error(errors, 'notes') }}
+      </div>
+
+      <div class="actions">
+        <button class="button" type="submit">Book my session</button>
+        <span class="hint">Booked with {{ engine.name }}.</span>
+      </div>
+    </form>
+
+    <aside class="aside">
+      <h3>Under the feathers</h3>
+      <ul>
+        <li>This page <code>{% verbatim %}{% extends %}{% endverbatim %}</code> the layout and fills its <code>content</code> block.</li>
+        <li><code>@MvcBinding</code> puts conversion and validation errors in a <code>BindingResult</code>. Type <em>lots</em> as the feather count to try it.</li>
+        <li><code>@PondDay</code> is a custom Bean Validation constraint: no Mondays, no past days.</li>
+        <li><code>@CsrfProtected</code> checks the hidden <code>{{ mvc.csrf.name }}</code> field.</li>
+      </ul>
+    </aside>
+  </div>
+{% endblock %}

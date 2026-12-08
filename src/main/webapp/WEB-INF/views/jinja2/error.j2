@@ -1,0 +1,10 @@
+{% extends "layout.j2" %}
+{% block content %}
+  <section class="notfound">
+    <div class="big">🦆</div>
+    <h1>This pond is empty</h1>
+    <p>{{ errorMessage|e }}</p>
+    <p><code>{{ errorPath|e }}</code></p>
+    <p><a class="button" href="{{ base }}/">Back to the salon</a></p>
+  </section>
+{% endblock %}

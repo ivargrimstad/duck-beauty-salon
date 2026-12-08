@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{thymeleaf/layout :: head}"><title>Quack &amp; Preen</title></head>
+<body th:class="|engine-${engine.key}|">
+<th:block th:replace="~{thymeleaf/layout :: top}"></th:block>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Fabulous feathers, one duck at a time.</h1>
+      <p th:text="|${salon.tagline} ${appointmentCount} ducks are already in the book.|">Tagline</p>
+      <p>
+        <a class="button" th:href="@{/book}">Book a preening</a>
+        <a class="button secondary" href="#treatments">See the menu</a>
+      </p>
+    </div>
+    <div class="special" th:object="${special}">
+      <div class="label">Today's special</div>
+      <h3 th:text="*{emoji + ' ' + name}">Special</h3>
+      <p th:text="*{description}">Description</p>
+      <!--/* Thymeleaf link expressions build URLs with query parameters */-->
+      <a th:href="@{/book(treatment=*{slug})}">Book it &rarr;</a>
+    </div>
+  </section>
+
+  <h2 id="treatments">The treatment menu</h2>
+  <div class="grid">
+    <article class="card" th:each="t : ${treatments}">
+      <span class="tag" th:if="${t.tagged}" th:text="${t.tag}">New</span>
+      <span class="emoji" th:text="${t.emoji}">🦆</span>
+      <h3 th:text="${t.name}">Treatment</h3>
+      <p th:text="${t.description}">Description</p>
+      <div class="meta">
+        <span>[[${t.minutes}]] min · <span class="price">[[${t.price}]] breadcrumbs</span></span>
+        <a th:href="@{/book(treatment=${t.slug})}">Book</a>
+      </div>
+    </article>
+  </div>
+
+  <h2>Meet the stylists</h2>
+  <div class="grid stylists">
+    <article class="card" th:each="s : ${stylists}">
+      <span class="emoji" th:text="${s.emoji}">🦆</span>
+      <div>
+        <h3 th:text="${s.name}">Stylist</h3>
+        <div class="title" th:text="${s.title}">Title</div>
+        <p th:text="${s.bio}">Bio</p>
+      </div>
+    </article>
+  </div>
+</main>
+<footer th:replace="~{thymeleaf/layout :: footer}"></footer>
+</body>
+</html>

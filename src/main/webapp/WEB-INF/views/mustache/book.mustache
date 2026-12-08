@@ -1,0 +1,75 @@
+{{> header}}
+<h1>Book a preening session</h1>
+{{#errorSummary}}
+  <div class="alert error">
+    <strong>Ruffled feathers!</strong> Please check the form:
+    <ul>{{#errorList}}<li>{{.}}</li>{{/errorList}}</ul>
+  </div>
+{{/errorSummary}}
+<div class="form-layout">
+  <form class="booking" method="post" action="{{base}}/book">
+    <input type="hidden" name="{{csrf.name}}" value="{{csrf.token}}">
+
+    <div class="field wide{{#errors.duckName}} invalid{{/errors.duckName}}">
+      <label for="duckName">Your name</label>
+      <input type="text" id="duckName" name="duckName" value="{{form.duckName}}" placeholder="e.g. Sir Quacks-a-Lot">
+      {{#errors.duckName}}<span class="error">{{.}}</span>{{/errors.duckName}}
+    </div>
+    <div class="field{{#errors.species}} invalid{{/errors.species}}">
+      <label for="species">Species</label>
+      <select id="species" name="species">{{#speciesOptions}}{{> options}}{{/speciesOptions}}</select>
+      {{#errors.species}}<span class="error">{{.}}</span>{{/errors.species}}
+    </div>
+    <div class="field{{#errors.stylist}} invalid{{/errors.stylist}}">
+      <label for="stylist">Stylist</label>
+      <select id="stylist" name="stylist">{{#stylistOptions}}{{> options}}{{/stylistOptions}}</select>
+      {{#errors.stylist}}<span class="error">{{.}}</span>{{/errors.stylist}}
+    </div>
+    <div class="field wide{{#errors.treatment}} invalid{{/errors.treatment}}">
+      <label for="treatment">Treatment</label>
+      <select id="treatment" name="treatment">{{#treatmentOptions}}{{> options}}{{/treatmentOptions}}</select>
+      {{#errors.treatment}}<span class="error">{{.}}</span>{{/errors.treatment}}
+    </div>
+    <div class="field{{#errors.day}} invalid{{/errors.day}}">
+      <label for="day">Day</label>
+      <input type="date" id="day" name="day" value="{{form.day}}">
+      {{#errors.day}}<span class="error">{{.}}</span>{{/errors.day}}
+    </div>
+    <div class="field{{#errors.slot}} invalid{{/errors.slot}}">
+      <label for="slot">Time</label>
+      <select id="slot" name="slot">{{#slotOptions}}{{> options}}{{/slotOptions}}</select>
+      {{#errors.slot}}<span class="error">{{.}}</span>{{/errors.slot}}
+    </div>
+    <div class="field{{#errors.featherCount}} invalid{{/errors.featherCount}}">
+      <label for="featherCount">Feather count (roughly)</label>
+      <input type="text" id="featherCount" name="featherCount" value="{{form.featherCount}}" inputmode="numeric">
+      <span class="hint">Most ducks have 10 000 to 12 000.</span>
+      {{#errors.featherCount}}<span class="error">{{.}}</span>{{/errors.featherCount}}
+    </div>
+    <div class="field checkbox">
+      <input type="checkbox" id="extraFluffy" name="extraFluffy" value="true"{{#form.extraFluffy}} checked{{/form.extraFluffy}}>
+      <label for="extraFluffy">Make it extra fluffy ☁️</label>
+    </div>
+    <div class="field wide{{#errors.notes}} invalid{{/errors.notes}}">
+      <label for="notes">Notes for your stylist</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Left wing first, please.">{{form.notes}}</textarea>
+      {{#errors.notes}}<span class="error">{{.}}</span>{{/errors.notes}}
+    </div>
+
+    <div class="actions">
+      <button class="button" type="submit">Book my session</button>
+      <span class="hint">Booked with {{engine.name}}.</span>
+    </div>
+  </form>
+
+  <aside class="aside">
+    <h3>Under the feathers</h3>
+    <ul>
+      <li>Logic-less means the controller works out which option is <code>selected</code>; the template only shows it.</li>
+      <li><code>@MvcBinding</code> puts conversion and validation errors in a <code>BindingResult</code>. Type <em>lots</em> as the feather count to try it.</li>
+      <li><code>@PondDay</code> is a custom Bean Validation constraint: no Mondays, no past days.</li>
+      <li><code>@CsrfProtected</code> checks the hidden <code>{{csrf.name}}</code> field.</li>
+    </ul>
+  </aside>
+</div>
+{{> footer}}

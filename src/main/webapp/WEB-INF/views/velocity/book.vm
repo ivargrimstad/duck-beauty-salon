@@ -1,0 +1,64 @@
+#parse("/WEB-INF/views/velocity/macros.vm")
+#parse("/WEB-INF/views/velocity/header.vm")
+<h1>Book a preening session</h1>
+#if(!$errorList.isEmpty())
+<div class="alert error">
+  <strong>Ruffled feathers!</strong> Please check the form:
+  <ul>
+#foreach($m in $errorList)
+    <li>$esc.html($m)</li>
+#end
+  </ul>
+</div>
+#end
+<div class="form-layout">
+  <form class="booking" method="post" action="$base/book">
+    <input type="hidden" name="$mvc.csrf.name" value="$mvc.csrf.token">
+
+#fieldStart("duckName" "Your name" true)
+    <input type="text" id="duckName" name="duckName" value="$esc.html($form.duckName)" placeholder="e.g. Sir Quacks-a-Lot">
+#fieldEnd("duckName")
+#fieldStart("species" "Species" false)
+#options("species" $speciesOptions)
+#fieldEnd("species")
+#fieldStart("stylist" "Stylist" false)
+#options("stylist" $stylistOptions)
+#fieldEnd("stylist")
+#fieldStart("treatment" "Treatment" true)
+#options("treatment" $treatmentOptions)
+#fieldEnd("treatment")
+#fieldStart("day" "Day" false)
+    <input type="date" id="day" name="day" value="$esc.html($form.day)">
+#fieldEnd("day")
+#fieldStart("slot" "Time" false)
+#options("slot" $slotOptions)
+#fieldEnd("slot")
+#fieldStart("featherCount" "Feather count (roughly)" false)
+    <input type="text" id="featherCount" name="featherCount" value="$form.featherCount" inputmode="numeric">
+    <span class="hint">Most ducks have 10 000 to 12 000.</span>
+#fieldEnd("featherCount")
+    <div class="field checkbox">
+      <input type="checkbox" id="extraFluffy" name="extraFluffy" value="true"#if($form.extraFluffy) checked#end>
+      <label for="extraFluffy">Make it extra fluffy ☁️</label>
+    </div>
+#fieldStart("notes" "Notes for your stylist" true)
+    <textarea id="notes" name="notes" rows="3" placeholder="Left wing first, please.">$esc.html($form.notes)</textarea>
+#fieldEnd("notes")
+
+    <div class="actions">
+      <button class="button" type="submit">Book my session</button>
+      <span class="hint">Booked with $engine.name.</span>
+    </div>
+  </form>
+
+  <aside class="aside">
+    <h3>Under the feathers</h3>
+    <ul>
+      <li>The fields are Velocity macros: <code>${esc.html('#')}fieldStart(...)</code> and <code>${esc.html('#')}fieldEnd(...)</code>.</li>
+      <li><code>@MvcBinding</code> puts conversion and validation errors in a <code>BindingResult</code>. Type <em>lots</em> as the feather count to try it.</li>
+      <li><code>@PondDay</code> is a custom Bean Validation constraint: no Mondays, no past days.</li>
+      <li><code>@CsrfProtected</code> checks the hidden <code>$mvc.csrf.name</code> field.</li>
+    </ul>
+  </aside>
+</div>
+#parse("/WEB-INF/views/velocity/footer.vm")

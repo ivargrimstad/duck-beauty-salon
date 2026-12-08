@@ -1,0 +1,33 @@
+{% extends "layout.j2" %}
+{% block content %}
+  {% if confirmation %}<div class="alert success">🦆 {{ confirmation|e }}</div>{% endif %}
+  <h1>The appointment book</h1>
+  <p>{{ appointments|length }} ducks in the book, newest first.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Duck</th><th>Treatment</th><th>Stylist</th><th>When</th><th>Feathers</th><th>Booked via</th></tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+          <tr>
+            <td>{{ a.number }}</td>
+            <td>
+              <strong>{{ a.duckName|e }}</strong>
+              <span class="sub">{{ a.species|e }}{% if a.extraFluffy %} · extra fluffy ☁️{% endif %}</span>
+              {% if a.withNotes %}<span class="sub">“{{ a.notes|e }}”</span>{% endif %}
+            </td>
+            <td>{{ a.treatment.emoji }} {{ a.treatment.name|e }}</td>
+            <td>{{ a.stylist.name|e }}</td>
+            <td>{{ a.day }}<span class="sub">{{ a.slot|e }}</span></td>
+            <td>{{ a.featherCount }}</td>
+            <td>{{ a.bookedWith|e }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7">No ducks booked yet. The pond is quiet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p><a class="button" href="{{ base }}/book">Book another duck</a></p>
+{% endblock %}

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ducks.salon</groupId>
+    <artifactId>duck-beauty-salon</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>Quack &amp; Preen - a Jakarta MVC / Eclipse Krazo showcase</name>
+    <description>
+        A beauty salon for ducks. Every page can be rendered by every view engine
+        that ships with Eclipse Krazo and Krazo Extensions, switchable at runtime.
+    </description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+
+        <!-- Jakarta MVC + Eclipse Krazo: latest snapshots -->
+        <mvc.version>3.1.0-SNAPSHOT</mvc.version>
+        <krazo.version>4.1.0-SNAPSHOT</krazo.version>
+        <krazo-ext.version>4.1.0-SNAPSHOT</krazo-ext.version>
+
+        <!-- Jakarta EE 12 versions of the APIs Jakarta MVC builds on -->
+        <jakarta.ws.rs-api.version>5.0.0-M1</jakarta.ws.rs-api.version>
+        <jakarta.cdi-api.version>5.0.0</jakarta.cdi-api.version>
+        <jakarta.validation-api.version>4.0.0-M1</jakarta.validation-api.version>
+        <jakarta.servlet-api.version>6.2.0-M2</jakarta.servlet-api.version>
+        <jakarta.servlet.jsp.jstl-api.version>3.1.0-M2</jakarta.servlet.jsp.jstl-api.version>
+        <jakarta.annotation-api.version>3.0.0</jakarta.annotation-api.version>
+        <jakarta.inject-api.version>2.0.1</jakarta.inject-api.version>
+
+        <!-- Runtime -->
+        <glassfish.version>9.0.0-M4</glassfish.version>
+        <glassfish.root>${project.basedir}/server</glassfish.root>
+        <glassfish.home>${glassfish.root}/glassfish9</glassfish.home>
+        <context.root>salon</context.root>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>central-portal-snapshots</id>
+            <name>Central Portal Snapshots</name>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- ============ Jakarta EE 12 APIs (provided by GlassFish 9) ============ -->
+        <dependency>
+            <groupId>jakarta.ws.rs</groupId>
+            <artifactId>jakarta.ws.rs-api</artifactId>
+            <version>${jakarta.ws.rs-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.cdi</groupId>
+            <artifactId>jakarta.cdi-api</artifactId>
+            <version>${jakarta.cdi-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <version>${jakarta.validation-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${jakarta.servlet-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <version>${jakarta.servlet.jsp.jstl-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+            <version>${jakarta.annotation-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.inject</groupId>
+            <artifactId>jakarta.inject-api</artifactId>
+            <version>${jakarta.inject-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ============ Jakarta MVC + Eclipse Krazo (bundled in the WAR) ============ -->
+        <!-- GlassFish 9.0.0-M4 ships MVC 3.0 / Krazo 4.0.2: those jars are removed from the
+             server by the 'glassfish' profile, so the snapshots below are the ones that run. -->
+        <dependency>
+            <groupId>jakarta.mvc</groupId>
+            <artifactId>jakarta.mvc-api</artifactId>
+            <version>${mvc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo</groupId>
+            <artifactId>krazo-jersey</artifactId>
+            <version>${krazo.version}</version>
+        </dependency>
+
+        <!-- ============ Krazo Extensions: one dependency per view engine ============ -->
+        <!-- Remove any of these and that engine disappears from the switcher at runtime. -->
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-thymeleaf</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-freemarker</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-velocity</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-pebble</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-jinja2</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-handlebars</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-mustache</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-stringtemplate</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.krazo.ext</groupId>
+            <artifactId>krazo-asciidoc</artifactId>
+            <version>${krazo-ext.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>duck-beauty-salon</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration>
+                    <parameters>true</parameters>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!--
+            mvn -Pglassfish package
+            Downloads GlassFish ${glassfish.version} into ./server (first run only), removes the
+            MVC API and Krazo jars it bundles, starts the domain and (re)deploys the WAR.
+        -->
+        <profile>
+            <id>glassfish</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-dependency-plugin</artifactId>
+                        <version>3.8.1</version>
+                        <executions>
+                            <execution>
+                                <id>unpack-glassfish</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>unpack</goal>
+                                </goals>
+                                <configuration>
+                                    <artifactItems>
+                                        <artifactItem>
+                                            <groupId>org.glassfish.main.distributions</groupId>
+                                            <artifactId>glassfish</artifactId>
+                                            <version>${glassfish.version}</version>
+                                            <type>zip</type>
+                                            <outputDirectory>${glassfish.root}</outputDirectory>
+                                        </artifactItem>
+                                    </artifactItems>
+                                    <markersDirectory>${glassfish.root}/.markers</markersDirectory>
+                                    <overWriteReleases>false</overWriteReleases>
+                                    <overWriteIfNewer>false</overWriteIfNewer>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <executions>
+                            <execution>
+                                <id>start-and-deploy</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                                <configuration>
+                                    <target xmlns:unless="ant:unless">
+                                        <echo>Removing the MVC 3.0 API and Krazo 4.0 jars bundled with GlassFish</echo>
+                                        <delete verbose="true">
+                                            <fileset dir="${glassfish.home}/glassfish/modules"
+                                                     includes="jakarta.mvc-api.jar,krazo-*.jar"/>
+                                        </delete>
+                                        <chmod perm="755" dir="${glassfish.home}/bin" includes="*" osfamily="unix"/>
+                                        <condition property="asadmin" value="${glassfish.home}/bin/asadmin.bat"
+                                                   else="${glassfish.home}/bin/asadmin">
+                                            <os family="windows"/>
+                                        </condition>
+                                        <condition property="domain.running">
+                                            <socket server="localhost" port="4848"/>
+                                        </condition>
+                                        <exec executable="${asadmin}" failonerror="true" unless:set="domain.running">
+                                            <arg value="start-domain"/>
+                                        </exec>
+                                        <exec executable="${asadmin}" failonerror="true">
+                                            <arg value="deploy"/>
+                                            <arg value="--force=true"/>
+                                            <arg value="--contextroot=${context.root}"/>
+                                            <arg value="--name=duck-beauty-salon"/>
+                                            <arg value="${project.build.directory}/${project.build.finalName}.war"/>
+                                        </exec>
+                                        <echo>Quack! The salon is open at http://localhost:8080/${context.root}/</echo>
+                                    </target>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

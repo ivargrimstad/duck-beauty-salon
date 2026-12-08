@@ -1,0 +1,105 @@
+////
+AsciiDoc: a page written as a document, rendered by AsciidoctorJ.
+Krazo hands every model to Asciidoctor as a document attribute. The salon's SwitchingViewEngine adds
+flat ones such as {salon-name} or {form-duckname}, and flags such as available-pebble for ifdef::.
+There are no loops and no includes (Asciidoctor runs in secure mode), so the page frame is
+spelled out in passthrough blocks, with attribute substitution switched on.
+////
+:nofooter:
+
+[subs=attributes]
+++++
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page-title} · {salon-name}</title>
+<link rel="stylesheet" href="{css}">
+<link rel="icon" href="{logo}">
+</head>
+<body class="engine-asciidoc">
+<header class="topbar">
+<a class="brand" href="{base}/"><img src="{logo}" alt=""><span>{salon-name}<small>Feather salon &amp; spa</small></span></a>
+<nav><a href="{base}/">Salon</a><a href="{base}/book">Book</a><a href="{base}/appointments">Appointments</a><a href="{base}/backstage" class="active">Backstage</a></nav>
+</header>
+<section class="switcher" aria-label="View engine">
+<span class="switcher-label">Rendered by</span>
+ifdef::available-jsp[<a class="chip" href="{base}/{path}?engine=jsp" title="Jakarta Server Pages">Jakarta Server Pages</a>]
+ifdef::available-thymeleaf[<a class="chip" href="{base}/{path}?engine=thymeleaf" title="Thymeleaf">Thymeleaf</a>]
+ifdef::available-freemarker[<a class="chip" href="{base}/{path}?engine=freemarker" title="Apache FreeMarker">Apache FreeMarker</a>]
+ifdef::available-velocity[<a class="chip" href="{base}/{path}?engine=velocity" title="Apache Velocity">Apache Velocity</a>]
+ifdef::available-pebble[<a class="chip" href="{base}/{path}?engine=pebble" title="Pebble">Pebble</a>]
+ifdef::available-jinja2[<a class="chip" href="{base}/{path}?engine=jinja2" title="Jinja2 (Jinjava)">Jinja2 (Jinjava)</a>]
+ifdef::available-handlebars[<a class="chip" href="{base}/{path}?engine=handlebars" title="Handlebars">Handlebars</a>]
+ifdef::available-mustache[<a class="chip" href="{base}/{path}?engine=mustache" title="Mustache">Mustache</a>]
+ifdef::available-stringtemplate[<a class="chip" href="{base}/{path}?engine=stringtemplate" title="StringTemplate">StringTemplate</a>]
+<a class="chip active" href="{base}/{path}?engine=asciidoc" title="AsciiDoc">AsciiDoc</a>
+</section>
+<main class="asciidoc-page">
+++++
+
+== Backstage
+
+{availablecount} of {allengines-count} view engines are available right now. You are looking at *{engine-name}*.
+
+.How does the switch work?
+****
+* Controllers return logical view names such as `"home"`, without an extension.
+* Krazo asks every `ViewEngine` CDI bean if it `supports("home")`. Only the salon's `SwitchingViewEngine` does.
+* It looks up the engine you picked (`?engine=`, kept in a `@SessionScoped` bean) and hands it the view as `asciidoc/home.adoc`.
+* An engine is listed when its CDI bean exists, that is, when its Krazo Extensions jar is in `WEB-INF/lib`.
+****
+
+=== The engines
+
+[cols="3,3,1,3",options="header"]
+|===
+|Engine |Syntax |Extension |Renders
+|Jakarta Server Pages |`+${duck.name}+` |`.jsp` |{enginestats-jsp}
+|Thymeleaf |`+th:text="${duck.name}"+` |`.html` |{enginestats-thymeleaf}
+|Apache FreeMarker |`+${duck.name}+` |`.ftl` |{enginestats-freemarker}
+|Apache Velocity |`+$duck.name+` |`.vm` |{enginestats-velocity}
+|Pebble |`+{{ duck.name }}+` |`.peb` |{enginestats-pebble}
+|Jinja2 (Jinjava) |`+{{ duck.name\|e }}+` |`.j2` |{enginestats-jinja2}
+|Handlebars |`+{{duck.name}}+` |`.hbs` |{enginestats-handlebars}
+|Mustache |`+{{duck.name}}+` |`.mustache` |{enginestats-mustache}
+|StringTemplate |`+$duck.name$+` |`.st` |{enginestats-stringtemplate}
+|AsciiDoc |`+{duck-name}+` |`.adoc` |{enginestats-asciidoc}
+|===
+
+=== Side by side
+
+The same home page, rendered by every engine at once with `?preview=`.
+
+[subs=attributes]
+++++
+<div class="previews">
+ifdef::available-jsp[<div class="preview"><header><strong>Jakarta Server Pages</strong><a href="{base}/backstage?engine=jsp">use this one</a></header><div class="frame"><iframe src="{base}/?preview=jsp" loading="lazy" title="Jakarta Server Pages preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-thymeleaf[<div class="preview"><header><strong>Thymeleaf</strong><a href="{base}/backstage?engine=thymeleaf">use this one</a></header><div class="frame"><iframe src="{base}/?preview=thymeleaf" loading="lazy" title="Thymeleaf preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-freemarker[<div class="preview"><header><strong>Apache FreeMarker</strong><a href="{base}/backstage?engine=freemarker">use this one</a></header><div class="frame"><iframe src="{base}/?preview=freemarker" loading="lazy" title="Apache FreeMarker preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-velocity[<div class="preview"><header><strong>Apache Velocity</strong><a href="{base}/backstage?engine=velocity">use this one</a></header><div class="frame"><iframe src="{base}/?preview=velocity" loading="lazy" title="Apache Velocity preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-pebble[<div class="preview"><header><strong>Pebble</strong><a href="{base}/backstage?engine=pebble">use this one</a></header><div class="frame"><iframe src="{base}/?preview=pebble" loading="lazy" title="Pebble preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-jinja2[<div class="preview"><header><strong>Jinja2 (Jinjava)</strong><a href="{base}/backstage?engine=jinja2">use this one</a></header><div class="frame"><iframe src="{base}/?preview=jinja2" loading="lazy" title="Jinja2 (Jinjava) preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-handlebars[<div class="preview"><header><strong>Handlebars</strong><a href="{base}/backstage?engine=handlebars">use this one</a></header><div class="frame"><iframe src="{base}/?preview=handlebars" loading="lazy" title="Handlebars preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-mustache[<div class="preview"><header><strong>Mustache</strong><a href="{base}/backstage?engine=mustache">use this one</a></header><div class="frame"><iframe src="{base}/?preview=mustache" loading="lazy" title="Mustache preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-stringtemplate[<div class="preview"><header><strong>StringTemplate</strong><a href="{base}/backstage?engine=stringtemplate">use this one</a></header><div class="frame"><iframe src="{base}/?preview=stringtemplate" loading="lazy" title="StringTemplate preview" tabindex="-1"></iframe></div></div>]
+ifdef::available-asciidoc[<div class="preview"><header><strong>AsciiDoc</strong><a href="{base}/backstage?engine=asciidoc">use this one</a></header><div class="frame"><iframe src="{base}/?preview=asciidoc" loading="lazy" title="AsciiDoc preview" tabindex="-1"></iframe></div></div>]
+</div>
+++++
+
+=== Latest Jakarta MVC events
+
+TIP: {events-count} recent events are in the journal, but listing them takes a loop.
+Switch to any other engine to see them.
+
+[subs=attributes]
+++++
+</main>
+<footer class="site-footer">
+<span>This page was rendered by <strong>{engine-name}</strong> from <code>{template}</code></span>
+<span>{salon-address} · {salon-hours}</span>
+</footer>
+</body>
+</html>
+++++

@@ -1,0 +1,98 @@
+////
+AsciiDoc: a page written as a document, rendered by AsciidoctorJ.
+Krazo hands every model to Asciidoctor as a document attribute. The salon's SwitchingViewEngine adds
+flat ones such as {salon-name} or {form-duckname}, and flags such as available-pebble for ifdef::.
+There are no loops and no includes (Asciidoctor runs in secure mode), so the page frame is
+spelled out in passthrough blocks, with attribute substitution switched on.
+////
+:nofooter:
+
+[subs=attributes]
+++++
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page-title} · {salon-name}</title>
+<link rel="stylesheet" href="{css}">
+<link rel="icon" href="{logo}">
+</head>
+<body class="engine-asciidoc">
+<header class="topbar">
+<a class="brand" href="{base}/"><img src="{logo}" alt=""><span>{salon-name}<small>Feather salon &amp; spa</small></span></a>
+<nav><a href="{base}/" class="active">Salon</a><a href="{base}/book">Book</a><a href="{base}/appointments">Appointments</a><a href="{base}/backstage">Backstage</a></nav>
+</header>
+<section class="switcher" aria-label="View engine">
+<span class="switcher-label">Rendered by</span>
+ifdef::available-jsp[<a class="chip" href="{base}/{path}?engine=jsp" title="Jakarta Server Pages">Jakarta Server Pages</a>]
+ifdef::available-thymeleaf[<a class="chip" href="{base}/{path}?engine=thymeleaf" title="Thymeleaf">Thymeleaf</a>]
+ifdef::available-freemarker[<a class="chip" href="{base}/{path}?engine=freemarker" title="Apache FreeMarker">Apache FreeMarker</a>]
+ifdef::available-velocity[<a class="chip" href="{base}/{path}?engine=velocity" title="Apache Velocity">Apache Velocity</a>]
+ifdef::available-pebble[<a class="chip" href="{base}/{path}?engine=pebble" title="Pebble">Pebble</a>]
+ifdef::available-jinja2[<a class="chip" href="{base}/{path}?engine=jinja2" title="Jinja2 (Jinjava)">Jinja2 (Jinjava)</a>]
+ifdef::available-handlebars[<a class="chip" href="{base}/{path}?engine=handlebars" title="Handlebars">Handlebars</a>]
+ifdef::available-mustache[<a class="chip" href="{base}/{path}?engine=mustache" title="Mustache">Mustache</a>]
+ifdef::available-stringtemplate[<a class="chip" href="{base}/{path}?engine=stringtemplate" title="StringTemplate">StringTemplate</a>]
+<a class="chip active" href="{base}/{path}?engine=asciidoc" title="AsciiDoc">AsciiDoc</a>
+</section>
+<main class="asciidoc-page">
+++++
+
+[subs=attributes]
+++++
+<section class="hero">
+<div>
+<h1>Fabulous feathers, one duck at a time.</h1>
+<p>{salon-tagline} {appointmentcount} ducks are already in the book.</p>
+<p><a class="button" href="{base}/book">Book a preening</a> <a class="button secondary" href="#treatments">See the menu</a></p>
+</div>
+<div class="special">
+<div class="label">Today's special</div>
+<h3>{special-name}</h3>
+<p>{special-description}</p>
+<a href="{base}/book?treatment={special-slug}">Book it &rarr;</a>
+</div>
+</section>
+++++
+
+[#treatments]
+== The treatment menu
+
+NOTE: AsciiDoc cannot loop over the catalog, so the menu below is part of this document.
+Everything in curly braces, like the special above and the {appointmentcount} bookings, is live.
+
+[cols="3,6,1,2",options="header"]
+|===
+|Treatment |What happens |Time |Price
+|🪶 *Royal Feather Brushing* |All ten thousand feathers brushed one by one with an ethically sourced bristle brush. |45 min |12 breadcrumbs
+|💧 *Preen-Gland Waterproofing Ritual* |A bespoke blend of preen oil, worked in feather by feather. Puddle-proof for six weeks. |60 min |18 breadcrumbs
+|✨ *Beak Buff & Polish* |Buffed to a mirror shine with beeswax and a hint of lemon. |20 min |6 breadcrumbs
+|🦶 *Webbed Foot Pedicure* |A river-pebble scrub, a warm pond soak and a gentle massage between every web. |30 min |9 breadcrumbs
+|🎀 *Tail Feather Sculpting* |From the classic Mallard curl to the avant-garde Muscovy flick. |40 min |14 breadcrumbs
+|🧖 *Riverbank Mud Spa* |Mineral-rich mud, a cucumber slice per eye, no breadcrumbs until you are finished. |50 min |15 breadcrumbs
+|☁️ *Down Fluff-Up* |Tumbled in warm summer air until your down is cloud-level fluffy. |25 min |7 breadcrumbs
+|🎤 *Quack Voice Coaching* |From a soft peep to a full-bodied QUACK. |30 min |10 breadcrumbs
+|===
+
+== Meet the stylists
+
+Madame Mallardine 🦆, Master Preener::
+Forty seasons of brushing. Has groomed three royal swans, who still won't admit it.
+Pierre Pékin 🎨, Creative Director, Tail Sculpting::
+Trained on the banks of the Seine. Says "`coin coin`" instead of "`quack quack`".
+Eider Everdown ☁️, Down & Wellness Specialist::
+The softest wings in the marsh. Ask for the fluff-up followed by the mud spa.
+Dr. Muscovy 🔬, Beak & Foot Clinician::
+Board-certified in beakology. Will gently judge your pond hygiene.
+
+[subs=attributes]
+++++
+</main>
+<footer class="site-footer">
+<span>This page was rendered by <strong>{engine-name}</strong> from <code>{template}</code></span>
+<span>{salon-address} · {salon-hours}</span>
+</footer>
+</body>
+</html>
+++++

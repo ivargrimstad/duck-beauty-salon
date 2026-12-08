@@ -1,0 +1,37 @@
+#parse("/WEB-INF/views/velocity/header.vm")
+#if($confirmation)
+<div class="alert success">🦆 $esc.html($confirmation)</div>
+#end
+<h1>The appointment book</h1>
+<p>$appointments.size() ducks in the book, newest first.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Duck</th><th>Treatment</th><th>Stylist</th><th>When</th><th>Feathers</th><th>Booked via</th></tr>
+    </thead>
+    <tbody>
+#foreach($a in $appointments)
+      <tr>
+        <td>$a.number</td>
+        <td>
+          <strong>$esc.html($a.duckName)</strong>
+          <span class="sub">$esc.html($a.species)#if($a.extraFluffy) · extra fluffy ☁️#end</span>
+#if($a.withNotes)
+          <span class="sub">“$esc.html($a.notes)”</span>
+#end
+        </td>
+        <td>$a.treatment.emoji $esc.html($a.treatment.name)</td>
+        <td>$esc.html($a.stylist.name)</td>
+        <td>$a.day<span class="sub">$esc.html($a.slot)</span></td>
+        <td>$a.featherCount</td>
+        <td>$a.bookedWith</td>
+      </tr>
+#end
+#if($appointments.isEmpty())
+      <tr><td colspan="7">No ducks booked yet. The pond is quiet.</td></tr>
+#end
+    </tbody>
+  </table>
+</div>
+<p><a class="button" href="$base/book">Book another duck</a></p>
+#parse("/WEB-INF/views/velocity/footer.vm")

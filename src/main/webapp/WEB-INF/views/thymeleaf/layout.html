@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!--/* Thymeleaf: natural templates. Pages pull these fragments in with th:replace. */-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${title} · ${salon.name}|">Quack &amp; Preen</title>
+  <link rel="stylesheet" href="../../assets/css/salon.css" th:href="${mvc.asset('css/salon.css')}">
+  <link rel="icon" href="../../assets/img/duck.svg" th:href="${mvc.asset('img/duck.svg')}">
+</head>
+<body>
+<th:block th:fragment="top">
+  <header class="topbar">
+    <a class="brand" th:href="@{/}">
+      <img th:src="${mvc.asset('img/duck.svg')}" alt="">
+      <span th:inline="text">[[${salon.name}]]<small>Feather salon &amp; spa</small></span>
+    </a>
+    <nav>
+      <a th:each="item : ${nav}" th:href="${item.href}" th:classappend="${item.active} ? 'active'" th:text="${item.label}">Salon</a>
+    </nav>
+  </header>
+  <section class="switcher" aria-label="View engine">
+    <span class="switcher-label">Rendered by</span>
+    <a th:each="e : ${engines}" class="chip" th:classappend="${e.active} ? 'active'"
+       th:href="${e.switchUrl}" th:title="|${e.name} (${e.extension})|" th:text="${e.name}">Thymeleaf</a>
+  </section>
+</th:block>
+
+<footer th:fragment="footer" class="site-footer">
+  <span>This page was rendered by <strong th:text="${engine.name}">Thymeleaf</strong> from <code th:text="${template}">home.html</code></span>
+  <span th:text="|${salon.address} · ${salon.hours}|">Lily Pad 7</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{{> handlebars/header}}
+<section class="hero">
+  <div>
+    <h1>Fabulous feathers, one duck at a time.</h1>
+    <p>{{salon.tagline}} {{appointmentCount}} ducks are already in the book.</p>
+    <p>
+      <a class="button" href="{{base}}/book">Book a preening</a>
+      <a class="button secondary" href="#treatments">See the menu</a>
+    </p>
+  </div>
+  {{#with special}}
+  <div class="special">
+    <div class="label">Today's special</div>
+    <h3>{{emoji}} {{name}}</h3>
+    <p>{{description}}</p>
+    <a href="{{../base}}/book?treatment={{slug}}">Book it &rarr;</a>
+  </div>
+  {{/with}}
+</section>
+
+<h2 id="treatments">The treatment menu</h2>
+<div class="grid">
+  {{#each treatments}}
+    <article class="card">
+      {{#if tagged}}<span class="tag">{{tag}}</span>{{/if}}
+      <span class="emoji">{{emoji}}</span>
+      <h3>{{name}}</h3>
+      <p>{{description}}</p>
+      <div class="meta">
+        <span>{{minutes}} min · <span class="price">{{price}} breadcrumbs</span></span>
+        <a href="{{../base}}/book?treatment={{slug}}">Book</a>
+      </div>
+    </article>
+  {{/each}}
+</div>
+
+<h2>Meet the stylists</h2>
+<div class="grid stylists">
+  {{#each stylists}}
+    <article class="card">
+      <span class="emoji">{{emoji}}</span>
+      <div>
+        <h3>{{name}}</h3>
+        <div class="title">{{title}}</div>
+        <p>{{bio}}</p>
+      </div>
+    </article>
+  {{/each}}
+</div>
+{{> handlebars/footer}}

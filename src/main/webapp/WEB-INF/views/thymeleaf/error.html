@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{thymeleaf/layout :: head}"><title>Not found</title></head>
+<body th:class="|engine-${engine.key}|">
+<th:block th:replace="~{thymeleaf/layout :: top}"></th:block>
+<main>
+  <section class="notfound">
+    <div class="big">🦆</div>
+    <h1>This pond is empty</h1>
+    <p th:text="${errorMessage}"></p>
+    <p><code th:text="${errorPath}"></code></p>
+    <p><a class="button" th:href="@{/}">Back to the salon</a></p>
+  </section>
+</main>
+<footer th:replace="~{thymeleaf/layout :: footer}"></footer>
+</body>
+</html>

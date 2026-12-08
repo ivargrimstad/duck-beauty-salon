@@ -1,0 +1,50 @@
+#parse("/WEB-INF/views/velocity/header.vm")
+<section class="hero">
+  <div>
+    <h1>Fabulous feathers, one duck at a time.</h1>
+    <p>$esc.html($salon.tagline) $appointmentCount ducks are already in the book.</p>
+    <p>
+      <a class="button" href="$base/book">Book a preening</a>
+      <a class="button secondary" href="#treatments">See the menu</a>
+    </p>
+  </div>
+  <div class="special">
+    <div class="label">Today's special</div>
+    <h3>$special.emoji $esc.html($special.name)</h3>
+    <p>$esc.html($special.description)</p>
+    <a href="$base/book?treatment=$special.slug">Book it &rarr;</a>
+  </div>
+</section>
+
+<h2 id="treatments">The treatment menu</h2>
+<div class="grid">
+#foreach($t in $treatments)
+  <article class="card">
+#if($t.tagged)
+    <span class="tag">$t.tag</span>
+#end
+    <span class="emoji">$t.emoji</span>
+    <h3>$esc.html($t.name)</h3>
+    <p>$esc.html($t.description)</p>
+    <div class="meta">
+      <span>$t.minutes min · <span class="price">$t.price breadcrumbs</span></span>
+      <a href="$base/book?treatment=$t.slug">Book</a>
+    </div>
+  </article>
+#end
+</div>
+
+<h2>Meet the stylists</h2>
+<div class="grid stylists">
+#foreach($s in $stylists)
+  <article class="card">
+    <span class="emoji">$s.emoji</span>
+    <div>
+      <h3>$esc.html($s.name)</h3>
+      <div class="title">$esc.html($s.title)</div>
+      <p>$esc.html($s.bio)</p>
+    </div>
+  </article>
+#end
+</div>
+#parse("/WEB-INF/views/velocity/footer.vm")

@@ -1,0 +1,18 @@
+## Velocity macros for the booking form
+#macro(fieldStart $name $label $wide)
+  <div class="field#if($wide) wide#end#if($errors.get($name)) invalid#end">
+    <label for="$name">$label</label>
+#end
+#macro(fieldEnd $name)
+#if($errors.get($name))
+    <span class="error">$esc.html($errors.get($name))</span>
+#end
+  </div>
+#end
+#macro(options $name $options)
+    <select id="$name" name="$name">
+#foreach($o in $options)
+      <option value="$esc.html($o.value)"#if($o.selected) selected#end>$esc.html($o.label)</option>
+#end
+    </select>
+#end

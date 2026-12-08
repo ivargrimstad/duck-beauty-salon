@@ -1,0 +1,33 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" trimDirectiveWhitespaces="true" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- Jakarta Server Pages: the view engine the Jakarta MVC specification requires. --%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${fn:escapeXml(title)} · ${fn:escapeXml(salon.name)}</title>
+  <%-- Jakarta MVC 3.1: mvc.asset() gives the URI of a file in /WEB-INF/assets/ --%>
+  <link rel="stylesheet" href="${mvc.asset('css/salon.css')}">
+  <link rel="icon" href="${mvc.asset('img/duck.svg')}">
+</head>
+<body class="engine-${engine.key}">
+<header class="topbar">
+  <a class="brand" href="${mvc.uri('home')}">
+    <img src="${mvc.asset('img/duck.svg')}" alt="">
+    <span>${fn:escapeXml(salon.name)}<small>Feather salon &amp; spa</small></span>
+  </a>
+  <nav>
+    <c:forEach var="item" items="${nav}">
+      <a href="${item.href}" class="${item.active ? 'active' : ''}">${item.label}</a>
+    </c:forEach>
+  </nav>
+</header>
+<section class="switcher" aria-label="View engine">
+  <span class="switcher-label">Rendered by</span>
+  <c:forEach var="e" items="${engines}">
+    <a class="chip ${e.active ? 'active' : ''}" href="${e.switchUrl}" title="${e.name} (${e.extension})">${e.name}</a>
+  </c:forEach>
+</section>
+<main>

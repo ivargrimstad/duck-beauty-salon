@@ -1,0 +1,51 @@
+{{> header}}
+<section class="hero">
+  <div>
+    <h1>Fabulous feathers, one duck at a time.</h1>
+    <p>{{salon.tagline}} {{appointmentCount}} ducks are already in the book.</p>
+    <p>
+      <a class="button" href="{{base}}/book">Book a preening</a>
+      <a class="button secondary" href="#treatments">See the menu</a>
+    </p>
+  </div>
+  {{#special}}
+  <div class="special">
+    <div class="label">Today's special</div>
+    <h3>{{emoji}} {{name}}</h3>
+    <p>{{description}}</p>
+    <a href="{{base}}/book?treatment={{slug}}">Book it &rarr;</a>
+  </div>
+  {{/special}}
+</section>
+
+<h2 id="treatments">The treatment menu</h2>
+<div class="grid">
+  {{#treatments}}
+    <article class="card">
+      {{#tagged}}<span class="tag">{{tag}}</span>{{/tagged}}
+      <span class="emoji">{{emoji}}</span>
+      <h3>{{name}}</h3>
+      <p>{{description}}</p>
+      <div class="meta">
+        <span>{{minutes}} min · <span class="price">{{price}} breadcrumbs</span></span>
+        {{! base is not a property of a treatment: Mustache finds it further up the context stack }}
+        <a href="{{base}}/book?treatment={{slug}}">Book</a>
+      </div>
+    </article>
+  {{/treatments}}
+</div>
+
+<h2>Meet the stylists</h2>
+<div class="grid stylists">
+  {{#stylists}}
+    <article class="card">
+      <span class="emoji">{{emoji}}</span>
+      <div>
+        <h3>{{name}}</h3>
+        <div class="title">{{title}}</div>
+        <p>{{bio}}</p>
+      </div>
+    </article>
+  {{/stylists}}
+</div>
+{{> footer}}

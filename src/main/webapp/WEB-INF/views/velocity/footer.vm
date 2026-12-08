@@ -1,0 +1,7 @@
+</main>
+<footer class="site-footer">
+  <span>This page was rendered by <strong>$engine.name</strong> from <code>$template</code></span>
+  <span>$esc.html($salon.address) · $salon.hours</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+////
+AsciiDoc: a page written as a document, rendered by AsciidoctorJ.
+Krazo hands every model to Asciidoctor as a document attribute. The salon's SwitchingViewEngine adds
+flat ones such as {salon-name} or {form-duckname}, and flags such as available-pebble for ifdef::.
+There are no loops and no includes (Asciidoctor runs in secure mode), so the page frame is
+spelled out in passthrough blocks, with attribute substitution switched on.
+////
+:nofooter:
+
+[subs=attributes]
+++++
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page-title} · {salon-name}</title>
+<link rel="stylesheet" href="{css}">
+<link rel="icon" href="{logo}">
+</head>
+<body class="engine-asciidoc">
+<header class="topbar">
+<a class="brand" href="{base}/"><img src="{logo}" alt=""><span>{salon-name}<small>Feather salon &amp; spa</small></span></a>
+<nav><a href="{base}/">Salon</a><a href="{base}/book" class="active">Book</a><a href="{base}/appointments">Appointments</a><a href="{base}/backstage">Backstage</a></nav>
+</header>
+<section class="switcher" aria-label="View engine">
+<span class="switcher-label">Rendered by</span>
+ifdef::available-jsp[<a class="chip" href="{base}/{path}?engine=jsp" title="Jakarta Server Pages">Jakarta Server Pages</a>]
+ifdef::available-thymeleaf[<a class="chip" href="{base}/{path}?engine=thymeleaf" title="Thymeleaf">Thymeleaf</a>]
+ifdef::available-freemarker[<a class="chip" href="{base}/{path}?engine=freemarker" title="Apache FreeMarker">Apache FreeMarker</a>]
+ifdef::available-velocity[<a class="chip" href="{base}/{path}?engine=velocity" title="Apache Velocity">Apache Velocity</a>]
+ifdef::available-pebble[<a class="chip" href="{base}/{path}?engine=pebble" title="Pebble">Pebble</a>]
+ifdef::available-jinja2[<a class="chip" href="{base}/{path}?engine=jinja2" title="Jinja2 (Jinjava)">Jinja2 (Jinjava)</a>]
+ifdef::available-handlebars[<a class="chip" href="{base}/{path}?engine=handlebars" title="Handlebars">Handlebars</a>]
+ifdef::available-mustache[<a class="chip" href="{base}/{path}?engine=mustache" title="Mustache">Mustache</a>]
+ifdef::available-stringtemplate[<a class="chip" href="{base}/{path}?engine=stringtemplate" title="StringTemplate">StringTemplate</a>]
+<a class="chip active" href="{base}/{path}?engine=asciidoc" title="AsciiDoc">AsciiDoc</a>
+</section>
+<main class="asciidoc-page">
+++++
+
+== Book a preening session
+
+ifdef::errorsummary[]
+[subs=attributes]
+++++
+<div class="alert error"><strong>Ruffled feathers!</strong> {errorsummary}</div>
+++++
+endif::[]
+
+[subs=attributes]
+++++
+<div class="form-layout">
+<form class="booking" method="post" action="{base}/book">
+<input type="hidden" name="{csrf-name}" value="{csrf-token}">
+<div class="field wide
+ifdef::errors-duckname[invalid]
+">
+<label for="duckName">Your name</label>
+<input type="text" id="duckName" name="duckName" value="{form-duckname}" placeholder="e.g. Sir Quacks-a-Lot">
+ifdef::errors-duckname[<span class="error">{errors-duckname}</span>]
+</div>
+<div class="field
+ifdef::errors-species[invalid]
+">
+<label for="species">Species</label>
+<select id="species" name="species"><option>Mallard</option><option>Pekin</option><option>Muscovy</option><option>Mandarin</option><option>Eider</option><option>Wood duck</option><option>Indian Runner</option><option>Rubber duck (bath edition)</option></select>
+ifdef::errors-species[<span class="error">{errors-species}</span>]
+</div>
+<div class="field
+ifdef::errors-stylist[invalid]
+">
+<label for="stylist">Stylist</label>
+<select id="stylist" name="stylist">
+<option value="mallardine"
+ifdef::form-stylist-mallardine[selected]
+>Madame Mallardine, Master Preener</option>
+<option value="pierre"
+ifdef::form-stylist-pierre[selected]
+>Pierre Pékin, Creative Director, Tail Sculpting</option>
+<option value="eider"
+ifdef::form-stylist-eider[selected]
+>Eider Everdown, Down &amp; Wellness Specialist</option>
+<option value="muscovy"
+ifdef::form-stylist-muscovy[selected]
+>Dr. Muscovy, Beak &amp; Foot Clinician</option>
+</select>
+ifdef::errors-stylist[<span class="error">{errors-stylist}</span>]
+</div>
+<div class="field wide
+ifdef::errors-treatment[invalid]
+">
+<label for="treatment">Treatment</label>
+<select id="treatment" name="treatment">
+<option value="feather-brushing"
+ifdef::form-treatment-feather-brushing[selected]
+>🪶 Royal Feather Brushing (12 breadcrumbs)</option>
+<option value="waterproofing"
+ifdef::form-treatment-waterproofing[selected]
+>💧 Preen-Gland Waterproofing Ritual (18 breadcrumbs)</option>
+<option value="beak-polish"
+ifdef::form-treatment-beak-polish[selected]
+>✨ Beak Buff &amp; Polish (6 breadcrumbs)</option>
+<option value="webbed-pedicure"
+ifdef::form-treatment-webbed-pedicure[selected]
+>🦶 Webbed Foot Pedicure (9 breadcrumbs)</option>
+<option value="tail-sculpt"
+ifdef::form-treatment-tail-sculpt[selected]
+>🎀 Tail Feather Sculpting (14 breadcrumbs)</option>
+<option value="mud-spa"
+ifdef::form-treatment-mud-spa[selected]
+>🧖 Riverbank Mud Spa (15 breadcrumbs)</option>
+<option value="down-fluff"
+ifdef::form-treatment-down-fluff[selected]
+>☁️ Down Fluff-Up (7 breadcrumbs)</option>
+<option value="quack-coaching"
+ifdef::form-treatment-quack-coaching[selected]
+>🎤 Quack Voice Coaching (10 breadcrumbs)</option>
+</select>
+ifdef::errors-treatment[<span class="error">{errors-treatment}</span>]
+</div>
+<div class="field
+ifdef::errors-day[invalid]
+">
+<label for="day">Day</label>
+<input type="date" id="day" name="day" value="{form-day}">
+ifdef::errors-day[<span class="error">{errors-day}</span>]
+</div>
+<div class="field
+ifdef::errors-slot[invalid]
+">
+<label for="slot">Time</label>
+<select id="slot" name="slot"><option>06:30 Sunrise Splash</option><option>10:00 Mid-morning Preen</option><option>13:00 Lunchtime Paddle</option><option>17:30 Golden Hour Glow</option></select>
+ifdef::errors-slot[<span class="error">{errors-slot}</span>]
+</div>
+<div class="field
+ifdef::errors-feathercount[invalid]
+">
+<label for="featherCount">Feather count (roughly)</label>
+<input type="text" id="featherCount" name="featherCount" value="{form-feathercount}" inputmode="numeric">
+<span class="hint">Most ducks have 10 000 to 12 000.</span>
+ifdef::errors-feathercount[<span class="error">{errors-feathercount}</span>]
+</div>
+<div class="field checkbox">
+<input type="checkbox" id="extraFluffy" name="extraFluffy" value="true"
+ifdef::form-extrafluffy[checked]
+>
+<label for="extraFluffy">Make it extra fluffy ☁️</label>
+</div>
+<div class="field wide
+ifdef::errors-notes[invalid]
+">
+<label for="notes">Notes for your stylist</label>
+<textarea id="notes" name="notes" rows="3" placeholder="Left wing first, please.">{form-notes}</textarea>
+ifdef::errors-notes[<span class="error">{errors-notes}</span>]
+</div>
+<div class="actions">
+<button class="button" type="submit">Book my session</button>
+<span class="hint">Booked with {engine-name}.</span>
+</div>
+</form>
+<aside class="aside">
+<h3>Under the feathers</h3>
+<ul>
+<li>The form is raw HTML in a passthrough block. Values come in as attributes, such as <code>{form-duckname}</code>.</li>
+<li>Selected options use one-line conditionals: <code>ifdef::form-treatment-mud-spa[selected]</code>.</li>
+<li><code>@MvcBinding</code> puts conversion and validation errors in a <code>BindingResult</code>. Type <em>lots</em> as the feather count to try it.</li>
+<li><code>@CsrfProtected</code> checks the hidden <code>{csrf-name}</code> field.</li>
+</ul>
+</aside>
+</div>
+++++
+
+[subs=attributes]
+++++
+</main>
+<footer class="site-footer">
+<span>This page was rendered by <strong>{engine-name}</strong> from <code>{template}</code></span>
+<span>{salon-address} · {salon-hours}</span>
+</footer>
+</body>
+</html>
+++++

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{thymeleaf/layout :: head}"><title>Book</title></head>
+<body th:class="|engine-${engine.key}|">
+<th:block th:replace="~{thymeleaf/layout :: top}"></th:block>
+<main>
+  <h1>Book a preening session</h1>
+  <div class="alert error" th:unless="${#lists.isEmpty(errorList)}">
+    <strong>Ruffled feathers!</strong> Please check the form:
+    <ul><li th:each="m : ${errorList}" th:text="${m}">Error</li></ul>
+  </div>
+  <div class="form-layout">
+    <form class="booking" method="post" th:action="@{/book}" th:object="${form}">
+      <input type="hidden" th:name="${csrf.name}" th:value="${csrf.token}">
+
+      <div class="field wide" th:classappend="${errors.duckName != null} ? 'invalid'">
+        <label for="duckName">Your name</label>
+        <input type="text" id="duckName" name="duckName" th:value="*{duckName}" placeholder="e.g. Sir Quacks-a-Lot">
+        <span class="error" th:if="${errors.duckName != null}" th:text="${errors.duckName}"></span>
+      </div>
+
+      <div class="field" th:classappend="${errors.species != null} ? 'invalid'">
+        <label for="species">Species</label>
+        <select id="species" name="species">
+          <option th:each="o : ${speciesOptions}" th:value="${o.value}" th:text="${o.label}" th:selected="${o.selected}"></option>
+        </select>
+        <span class="error" th:if="${errors.species != null}" th:text="${errors.species}"></span>
+      </div>
+
+      <div class="field" th:classappend="${errors.stylist != null} ? 'invalid'">
+        <label for="stylist">Stylist</label>
+        <select id="stylist" name="stylist">
+          <option th:each="o : ${stylistOptions}" th:value="${o.value}" th:text="${o.label}" th:selected="${o.selected}"></option>
+        </select>
+        <span class="error" th:if="${errors.stylist != null}" th:text="${errors.stylist}"></span>
+      </div>
+
+      <div class="field wide" th:classappend="${errors.treatment != null} ? 'invalid'">
+        <label for="treatment">Treatment</label>
+        <select id="treatment" name="treatment">
+          <option th:each="o : ${treatmentOptions}" th:value="${o.value}" th:text="${o.label}" th:selected="${o.selected}"></option>
+        </select>
+        <span class="error" th:if="${errors.treatment != null}" th:text="${errors.treatment}"></span>
+      </div>
+
+      <div class="field" th:classappend="${errors.day != null} ? 'invalid'">
+        <label for="day">Day</label>
+        <input type="date" id="day" name="day" th:value="*{day}">
+        <span class="error" th:if="${errors.day != null}" th:text="${errors.day}"></span>
+      </div>
+
+      <div class="field" th:classappend="${errors.slot != null} ? 'invalid'">
+        <label for="slot">Time</label>
+        <select id="slot" name="slot">
+          <option th:each="o : ${slotOptions}" th:value="${o.value}" th:text="${o.label}" th:selected="${o.selected}"></option>
+        </select>
+        <span class="error" th:if="${errors.slot != null}" th:text="${errors.slot}"></span>
+      </div>
+
+      <div class="field" th:classappend="${errors.featherCount != null} ? 'invalid'">
+        <label for="featherCount">Feather count (roughly)</label>
+        <input type="text" id="featherCount" name="featherCount" th:value="*{featherCount}" inputmode="numeric">
+        <span class="hint">Most ducks have 10 000 to 12 000.</span>
+        <span class="error" th:if="${errors.featherCount != null}" th:text="${errors.featherCount}"></span>
+      </div>
+
+      <div class="field checkbox">
+        <input type="checkbox" id="extraFluffy" name="extraFluffy" value="true" th:checked="*{extraFluffy}">
+        <label for="extraFluffy">Make it extra fluffy ☁️</label>
+      </div>
+
+      <div class="field wide" th:classappend="${errors.notes != null} ? 'invalid'">
+        <label for="notes">Notes for your stylist</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Left wing first, please." th:text="*{notes}"></textarea>
+        <span class="error" th:if="${errors.notes != null}" th:text="${errors.notes}"></span>
+      </div>
+
+      <div class="actions">
+        <button class="button" type="submit">Book my session</button>
+        <span class="hint" th:text="|Booked with ${engine.name}.|"></span>
+      </div>
+    </form>
+
+    <aside class="aside">
+      <h3>Under the feathers</h3>
+      <ul>
+        <li><code>th:object="${form}"</code> and <code>*{duckName}</code> select properties of the form bean.</li>
+        <li><code>@MvcBinding</code> puts conversion and validation errors in a <code>BindingResult</code>. Type <em>lots</em> as the feather count to try it.</li>
+        <li><code>@PondDay</code> is a custom Bean Validation constraint: no Mondays, no past days.</li>
+        <li><code>@CsrfProtected</code> checks the hidden <code th:text="${csrf.name}">_csrf</code> field.</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+<footer th:replace="~{thymeleaf/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+////
+AsciiDoc: a page written as a document, rendered by AsciidoctorJ.
+Krazo hands every model to Asciidoctor as a document attribute. The salon's SwitchingViewEngine adds
+flat ones such as {salon-name} or {form-duckname}, and flags such as available-pebble for ifdef::.
+There are no loops and no includes (Asciidoctor runs in secure mode), so the page frame is
+spelled out in passthrough blocks, with attribute substitution switched on.
+////
+:nofooter:
+
+[subs=attributes]
+++++
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page-title} · {salon-name}</title>
+<link rel="stylesheet" href="{css}">
+<link rel="icon" href="{logo}">
+</head>
+<body class="engine-asciidoc">
+<header class="topbar">
+<a class="brand" href="{base}/"><img src="{logo}" alt=""><span>{salon-name}<small>Feather salon &amp; spa</small></span></a>
+<nav><a href="{base}/">Salon</a><a href="{base}/book">Book</a><a href="{base}/appointments">Appointments</a><a href="{base}/backstage">Backstage</a></nav>
+</header>
+<section class="switcher" aria-label="View engine">
+<span class="switcher-label">Rendered by</span>
+ifdef::available-jsp[<a class="chip" href="{base}/{path}?engine=jsp" title="Jakarta Server Pages">Jakarta Server Pages</a>]
+ifdef::available-thymeleaf[<a class="chip" href="{base}/{path}?engine=thymeleaf" title="Thymeleaf">Thymeleaf</a>]
+ifdef::available-freemarker[<a class="chip" href="{base}/{path}?engine=freemarker" title="Apache FreeMarker">Apache FreeMarker</a>]
+ifdef::available-velocity[<a class="chip" href="{base}/{path}?engine=velocity" title="Apache Velocity">Apache Velocity</a>]
+ifdef::available-pebble[<a class="chip" href="{base}/{path}?engine=pebble" title="Pebble">Pebble</a>]
+ifdef::available-jinja2[<a class="chip" href="{base}/{path}?engine=jinja2" title="Jinja2 (Jinjava)">Jinja2 (Jinjava)</a>]
+ifdef::available-handlebars[<a class="chip" href="{base}/{path}?engine=handlebars" title="Handlebars">Handlebars</a>]
+ifdef::available-mustache[<a class="chip" href="{base}/{path}?engine=mustache" title="Mustache">Mustache</a>]
+ifdef::available-stringtemplate[<a class="chip" href="{base}/{path}?engine=stringtemplate" title="StringTemplate">StringTemplate</a>]
+<a class="chip active" href="{base}/{path}?engine=asciidoc" title="AsciiDoc">AsciiDoc</a>
+</section>
+<main class="asciidoc-page">
+++++
+
+[subs=attributes]
+++++
+<section class="notfound">
+<div class="big">🦆</div>
+<h1>This pond is empty</h1>
+<p>{errormessage}</p>
+<p><code>{errorpath}</code></p>
+<p><a class="button" href="{base}/">Back to the salon</a></p>
+</section>
+++++
+
+[subs=attributes]
+++++
+</main>
+<footer class="site-footer">
+<span>This page was rendered by <strong>{engine-name}</strong> from <code>{template}</code></span>
+<span>{salon-address} · {salon-hours}</span>
+</footer>
+</body>
+</html>
+++++

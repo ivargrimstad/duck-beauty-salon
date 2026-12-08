@@ -1,0 +1,38 @@
+{# Pebble: template inheritance. Pages extend this layout and fill its blocks.
+   Auto-escaping is on by default. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · {{ salon.name }}</title>
+  <link rel="stylesheet" href="{{ mvc.asset('css/salon.css') }}">
+  <link rel="icon" href="{{ mvc.asset('img/duck.svg') }}">
+</head>
+<body class="engine-{{ engine.key }}">
+<header class="topbar">
+  <a class="brand" href="{{ base }}/">
+    <img src="{{ mvc.asset('img/duck.svg') }}" alt="">
+    <span>{{ salon.name }}<small>Feather salon &amp; spa</small></span>
+  </a>
+  <nav>
+    {% for item in nav %}
+      <a href="{{ item.href }}" class="{{ item.active ? 'active' : '' }}">{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<section class="switcher" aria-label="View engine">
+  <span class="switcher-label">Rendered by</span>
+  {% for e in engines %}
+    <a class="chip{% if e.active %} active{% endif %}" href="{{ e.switchUrl }}" title="{{ e.name }} ({{ e.extension }})">{{ e.name }}</a>
+  {% endfor %}
+</section>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <span>This page was rendered by <strong>{{ engine.name }}</strong> from <code>{{ template }}</code></span>
+  <span>{{ salon.address }} · {{ salon.hours }}</span>
+</footer>
+</body>
+</html>

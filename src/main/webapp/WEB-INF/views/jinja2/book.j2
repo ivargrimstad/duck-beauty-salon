@@ -1,0 +1,84 @@
+{% extends "layout.j2" %}
+{% macro field_class(name, wide) %}field{% if wide %} wide{% endif %}{% if errors[name] %} invalid{% endif %}{% endmacro %}
+{% macro field_error(name) %}{% if errors[name] %}<span class="error">{{ errors[name]|e }}</span>{% endif %}{% endmacro %}
+{% macro select(name, options) %}
+  <select id="{{ name }}" name="{{ name }}">
+    {% for o in options %}<option value="{{ o.value|e }}"{% if o.selected %} selected{% endif %}>{{ o.label|e }}</option>{% endfor %}
+  </select>
+{% endmacro %}
+
+{% block content %}
+  <h1>Book a preening session</h1>
+  {% if errorList %}
+    <div class="alert error">
+      <strong>Ruffled feathers!</strong> Please check the form:
+      <ul>{% for m in errorList %}<li>{{ m|e }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+  <div class="form-layout">
+    <form class="booking" method="post" action="{{ base }}/book">
+      <input type="hidden" name="{{ csrf.name }}" value="{{ csrf.token }}">
+
+      <div class="{{ field_class('duckName', true) }}">
+        <label for="duckName">Your name</label>
+        <input type="text" id="duckName" name="duckName" value="{{ form.duckName|e }}" placeholder="e.g. Sir Quacks-a-Lot">
+        {{ field_error('duckName') }}
+      </div>
+      <div class="{{ field_class('species', false) }}">
+        <label for="species">Species</label>
+        {{ select('species', speciesOptions) }}
+        {{ field_error('species') }}
+      </div>
+      <div class="{{ field_class('stylist', false) }}">
+        <label for="stylist">Stylist</label>
+        {{ select('stylist', stylistOptions) }}
+        {{ field_error('stylist') }}
+      </div>
+      <div class="{{ field_class('treatment', true) }}">
+        <label for="treatment">Treatment</label>
+        {{ select('treatment', treatmentOptions) }}
+        {{ field_error('treatment') }}
+      </div>
+      <div class="{{ field_class('day', false) }}">
+        <label for="day">Day</label>
+        <input type="date" id="day" name="day" value="{{ form.day|e }}">
+        {{ field_error('day') }}
+      </div>
+      <div class="{{ field_class('slot', false) }}">
+        <label for="slot">Time</label>
+        {{ select('slot', slotOptions) }}
+        {{ field_error('slot') }}
+      </div>
+      <div class="{{ field_class('featherCount', false) }}">
+        <label for="featherCount">Feather count (roughly)</label>
+        <input type="text" id="featherCount" name="featherCount" value="{{ form.featherCount }}" inputmode="numeric">
+        <span class="hint">Most ducks have 10 000 to 12 000.</span>
+        {{ field_error('featherCount') }}
+      </div>
+      <div class="field checkbox">
+        <input type="checkbox" id="extraFluffy" name="extraFluffy" value="true"{% if form.extraFluffy %} checked{% endif %}>
+        <label for="extraFluffy">Make it extra fluffy ☁️</label>
+      </div>
+      <div class="{{ field_class('notes', true) }}">
+        <label for="notes">Notes for your stylist</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Left wing first, please.">{{ form.notes|e }}</textarea>
+        {{ field_error('notes') }}
+      </div>
+
+      <div class="actions">
+        <button class="button" type="submit">Book my session</button>
+        <span class="hint">Booked with {{ engine.name|e }}.</span>
+      </div>
+    </form>
+
+    <aside class="aside">
+      <h3>Under the feathers</h3>
+      <ul>
+        <li>Jinja2 macros render the field classes, errors and select boxes.</li>
+        <li><code>@MvcBinding</code> puts conversion and validation errors in a <code>BindingResult</code>. Type <em>lots</em> as the feather count to try it.</li>
+        <li><code>@PondDay</code> is a custom Bean Validation constraint: no Mondays, no past days.</li>
+        <li><code>@CsrfProtected</code> checks the hidden <code>{{ csrf.name }}</code> field.</li>
+      </ul>
+    </aside>
+  </div>
+{% endblock %}
