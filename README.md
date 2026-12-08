@@ -178,7 +178,8 @@ written into the document. Click a screenshot to see it full size.
   and the smoke test now checks the home page of every engine for it.
 * **Render failures are silent.** Krazo wraps template errors in a 500 `ServerErrorException` and
   nothing reaches the log. [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java)
-  logs the cause and shows a plain page.
+  logs the cause and shows a plain page. Reported as
+  [eclipse-ee4j/krazo#454](https://github.com/eclipse-ee4j/krazo/issues/454).
 * The default Jinjava from krazo-jinja2 has no resource locator, so `{% extends %}` and
   `{% include %}` don't work without a custom producer.
 * AsciiDoc: Asciidoctor reserves the `title` attribute, so the page title is exposed as `{page-title}`.
