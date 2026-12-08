@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out the salon
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -34,7 +34,7 @@ jobs:
 
       # Krazo Extensions 4.1.0-SNAPSHOT is not published yet, so build it from main.
       - name: Check out Krazo Extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: eclipse-ee4j/krazo-extensions
           path: .ci/krazo-extensions
@@ -56,7 +56,7 @@ jobs:
 
       - name: Upload the GlassFish log
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: glassfish-server-log
           path: server/glassfish9/glassfish/domains/domain1/logs/
