@@ -1,5 +1,7 @@
 # 🦆 Quack & Preen: a beauty salon for ducks
 
+[![Smoke test](https://github.com/ivargrimstad/duck-beauty-salon/actions/workflows/smoke-test.yml/badge.svg)](https://github.com/ivargrimstad/duck-beauty-salon/actions/workflows/smoke-test.yml)
+
 A showcase for **Jakarta MVC 3.1** and **Eclipse Krazo 4.1**. Ducks can browse the treatment menu
 (Royal Feather Brushing, Webbed Foot Pedicure, Quack Voice Coaching, and more), book a session, and
 check the appointment book.
@@ -38,6 +40,9 @@ Then open <http://localhost:8080/salon/>. Stop the server with `server/glassfish
 
 `scripts/smoke-test.sh` renders every page with every engine and books a duck through each
 engine's form.
+GitHub Actions runs it on every push, on pull requests, and daily, since the snapshots underneath
+can change ([workflow](.github/workflows/smoke-test.yml)). The workflow builds Krazo Extensions
+from `main` first, then deploys to GlassFish and runs the smoke test.
 
 ### Building
 

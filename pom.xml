@@ -235,7 +235,7 @@
                                 </goals>
                                 <configuration>
                                     <target xmlns:unless="ant:unless">
-                                        <echo>Removing the MVC 3.0 API and Krazo 4.0 jars bundled with GlassFish</echo>
+                                        <echo level="info">Removing the MVC 3.0 API and Krazo 4.0 jars bundled with GlassFish</echo>
                                         <delete verbose="true">
                                             <fileset dir="${glassfish.home}/glassfish/modules"
                                                      includes="jakarta.mvc-api.jar,krazo-*.jar"/>
@@ -258,7 +258,7 @@
                                             <arg value="--name=duck-beauty-salon"/>
                                             <arg value="${project.build.directory}/${project.build.finalName}.war"/>
                                         </exec>
-                                        <echo>Quack! The salon is open at http://localhost:8080/${context.root}/</echo>
+                                        <echo level="info">Quack! The salon is open at http://localhost:8080/${context.root}/</echo>
                                     </target>
                                 </configuration>
                             </execution>

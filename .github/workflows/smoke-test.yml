@@ -1,0 +1,67 @@
+name: Smoke test
+
+# Renders every page with all ten view engines on GlassFish and books a duck through each one.
+# Runs daily as well: the salon builds on Jakarta MVC and Krazo snapshots, which change underneath it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the salon
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Krazo Extensions 4.1.0-SNAPSHOT is not published yet, so build it from main.
+      - name: Check out Krazo Extensions
+        uses: actions/checkout@v4
+        with:
+          repository: eclipse-ee4j/krazo-extensions
+          path: .ci/krazo-extensions
+
+      - name: Install Krazo Extensions
+        run: mvn -B -U -ntp -Psnapshots install -DskipTests -pl '!testsuite' -f .ci/krazo-extensions/pom.xml
+
+      # Builds the WAR, unpacks GlassFish 9 into ./server, removes its MVC/Krazo jars,
+      # starts the domain and deploys the salon.
+      - name: Build and deploy to GlassFish
+        run: mvn -B -U -ntp -Pglassfish package
+
+      - name: Run the smoke test
+        run: scripts/smoke-test.sh
+
+      - name: Show the GlassFish log
+        if: failure()
+        run: tail -n 300 server/glassfish9/glassfish/domains/domain1/logs/server.log || true
+
+      - name: Upload the GlassFish log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: glassfish-server-log
+          path: server/glassfish9/glassfish/domains/domain1/logs/
+          if-no-files-found: ignore
+
+      - name: Stop GlassFish
+        if: always()
+        run: server/glassfish9/bin/asadmin stop-domain || true
