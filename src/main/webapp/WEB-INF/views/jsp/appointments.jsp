@@ -20,7 +20,7 @@
             <span class="sub">${mvc.encoders.html(a.species)}<c:if test="${a.extraFluffy}"> · extra fluffy ☁️</c:if></span>
             <c:if test="${a.withNotes}"><span class="sub">“${mvc.encoders.html(a.notes)}”</span></c:if>
           </td>
-          <td>${a.treatment.emoji} ${fn:escapeXml(a.treatment.name)}</td>
+          <td>${a.treatment.emoji}${' '}${fn:escapeXml(a.treatment.name)}</td>
           <td>${fn:escapeXml(a.stylist.name)}</td>
           <td>${a.day}<span class="sub">${a.slot}</span></td>
           <td>${a.featherCount}</td>

@@ -9,7 +9,7 @@ check the appointment book.
 You can render **every page with every view engine** that ships with Krazo and Krazo Extensions,
 and switch between them at runtime with one click.
 
-![Home page rendered by Thymeleaf](docs/home-thymeleaf.png)
+![Home page rendered by Thymeleaf](docs/engines/thymeleaf.png)
 
 ## Stack
 
@@ -106,6 +106,45 @@ as a document attribute (`toString()`), so there are no loops and no property ac
 (`available-pebble`, `form-treatment-mud-spa`). The AsciiDoc pages show what that allows: the menu
 is written into the document, and the appointment page shows only the newest booking.
 
+### Ten engines, one salon
+
+The home page as each engine renders it. The highlighted chip in the "Rendered by" bar and the accent
+color show which engine is active. Only AsciiDoc looks different: it can't loop, so its menu is a table
+written into the document. Click a screenshot to see it full size.
+
+<table>
+<tr>
+<td align="center"><b>Jakarta Server Pages</b><br>
+<a href="docs/engines/jsp.png"><img src="docs/engines/jsp.png" alt="Home page rendered by Jakarta Server Pages" width="420"></a></td>
+<td align="center"><b>Thymeleaf</b><br>
+<a href="docs/engines/thymeleaf.png"><img src="docs/engines/thymeleaf.png" alt="Home page rendered by Thymeleaf" width="420"></a></td>
+</tr>
+<tr>
+<td align="center"><b>Apache FreeMarker</b><br>
+<a href="docs/engines/freemarker.png"><img src="docs/engines/freemarker.png" alt="Home page rendered by Apache FreeMarker" width="420"></a></td>
+<td align="center"><b>Apache Velocity</b><br>
+<a href="docs/engines/velocity.png"><img src="docs/engines/velocity.png" alt="Home page rendered by Apache Velocity" width="420"></a></td>
+</tr>
+<tr>
+<td align="center"><b>Pebble</b><br>
+<a href="docs/engines/pebble.png"><img src="docs/engines/pebble.png" alt="Home page rendered by Pebble" width="420"></a></td>
+<td align="center"><b>Jinja2 (Jinjava)</b><br>
+<a href="docs/engines/jinja2.png"><img src="docs/engines/jinja2.png" alt="Home page rendered by Jinja2 (Jinjava)" width="420"></a></td>
+</tr>
+<tr>
+<td align="center"><b>Handlebars</b><br>
+<a href="docs/engines/handlebars.png"><img src="docs/engines/handlebars.png" alt="Home page rendered by Handlebars" width="420"></a></td>
+<td align="center"><b>Mustache</b><br>
+<a href="docs/engines/mustache.png"><img src="docs/engines/mustache.png" alt="Home page rendered by Mustache" width="420"></a></td>
+</tr>
+<tr>
+<td align="center"><b>StringTemplate</b><br>
+<a href="docs/engines/stringtemplate.png"><img src="docs/engines/stringtemplate.png" alt="Home page rendered by StringTemplate" width="420"></a></td>
+<td align="center"><b>AsciiDoc</b><br>
+<a href="docs/engines/asciidoc.png"><img src="docs/engines/asciidoc.png" alt="Home page rendered by AsciiDoc" width="420"></a></td>
+</tr>
+</table>
+
 ## Jakarta MVC features on display
 
 | Feature | Where |
@@ -133,6 +172,10 @@ is written into the document, and the appointment page shows only the newest boo
   call committed the real servlet response before Jersey wrote the controller's 404 or 400.
   Fixed in Krazo by [eclipse-ee4j/krazo#453](https://github.com/eclipse-ee4j/krazo/pull/453);
   the salon needs a `4.1.0-SNAPSHOT` from 8 December 2026 or later (run `mvn -U` once).
+* **JSP's `trimDirectiveWhitespaces` eats spaces between EL expressions.** It drops all
+  whitespace-only template text, including the single space in `${emoji} ${name}`, so the JSP
+  pages showed "☁️Down Fluff-Up" and "since 1987.3 ducks". The JSP templates write `${' '}` there,
+  and the smoke test now checks the home page of every engine for it.
 * **Render failures are silent.** Krazo wraps template errors in a 500 `ServerErrorException` and
   nothing reaches the log. [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java)
   logs the cause and shows a plain page.
