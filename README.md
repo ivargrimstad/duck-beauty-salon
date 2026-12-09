@@ -180,9 +180,13 @@ written into the document. Click a screenshot to see it full size.
   that carries no response body, so Jersey logged it only at `FINE` and nothing reached the log.
   Reported as [eclipse-ee4j/krazo#454](https://github.com/eclipse-ee4j/krazo/issues/454) and fixed by
   [eclipse-ee4j/krazo#455](https://github.com/eclipse-ee4j/krazo/pull/455): Krazo now logs the failure
-  at `SEVERE` (`4.1.0-SNAPSHOT` from 9 December 2026 or later).
+  at `SEVERE`. The other 500s Krazo throws for mistakes in an application (no engine supports the
+  view, a `void` controller without `@View`, a view name that is `null`) had the same problem:
+  [eclipse-ee4j/krazo#456](https://github.com/eclipse-ee4j/krazo/issues/456), fixed by
+  [eclipse-ee4j/krazo#457](https://github.com/eclipse-ee4j/krazo/pull/457). Both fixes are in
+  `4.1.0-SNAPSHOT` from 9 December 2026 or later.
   [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java) still answers with a
-  page that names the engine and the cause.
+  page that names the engine and the cause, and leaves the logging to Krazo.
 * The default Jinjava from krazo-jinja2 has no resource locator, so `{% extends %}` and
   `{% include %}` don't work without a custom producer.
 * AsciiDoc: Asciidoctor reserves the `title` attribute, so the page title is exposed as `{page-title}`.
