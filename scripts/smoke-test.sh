@@ -21,7 +21,7 @@ for e in $ENGINES; do
     check "/$p status" $expected "$code"
     grep -q "engine-$e" "$TMP/page" || { echo "  FAIL /$p was not rendered by $e"; fail=1; }
   done
-  # Words from two model values must not run together ("since 1987.3 ducks").
+  # Adjacent model values keep the space between them ("since 1987. 3 ducks").
   curl -s "$B/?preview=$e" | unescape | grep -Eq '1987\. [0-9]+ ducks' \
     || { echo "  FAIL home page runs model values together"; fail=1; }
 

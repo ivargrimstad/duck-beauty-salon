@@ -84,7 +84,8 @@ Controller ─► "home" ─► Krazo: who supports "home"?
 ## The engines
 
 Each engine's templates live in `src/main/webapp/WEB-INF/views/<engine>/` and use that engine's own
-idioms for layout, loops, and escaping:
+idioms for layout, loops, and escaping. JSP is the only engine in Krazo core; Facelets is not among
+them, as Krazo no longer ships a Facelets engine.
 
 | Engine | From | Templates | Layout | Escaping |
 |---|---|---|---|---|
@@ -161,33 +162,3 @@ written into the document. Click a screenshot to see it full size.
 | Configuring a Krazo extension | [`JinjavaConfiguration`](src/main/java/ducks/salon/engine/JinjavaConfiguration.java): a CDI `@Alternative` `@ViewEngineConfig` producer |
 
 ![Backstage](docs/backstage.png)
-
-## Things found while building it
-
-* **Facelets is not available.** Krazo removed `FaceletsViewEngine`
-  ("Remove FaceletsViewEngine according to upcoming spec"), so JSP is the only engine in Krazo core.
-  `krazo/examples/facelets` still exists, but no engine in Krazo core claims `.xhtml` views.
-* **Thymeleaf turned every error status into 200.** `ThymeleafViewEngine` calls
-  `response.flushBuffer()`, and `ViewableWriter.MvcHttpServletResponse` didn't override it, so the
-  call committed the real servlet response before Jersey wrote the controller's 404 or 400.
-  Fixed in Krazo by [eclipse-ee4j/krazo#453](https://github.com/eclipse-ee4j/krazo/pull/453);
-  the salon needs a `4.1.0-SNAPSHOT` from 8 December 2026 or later (run `mvn -U` once).
-* **JSP's `trimDirectiveWhitespaces` eats spaces between EL expressions.** It drops all
-  whitespace-only template text, including the single space in `${emoji} ${name}`, so the JSP
-  pages showed "☁️Down Fluff-Up" and "since 1987.3 ducks". The JSP templates write `${' '}` there,
-  and the smoke test now checks the home page of every engine for it.
-* **Render failures were silent.** Krazo wrapped template errors in a 500 `ServerErrorException`
-  that carries no response body, so Jersey logged it only at `FINE` and nothing reached the log.
-  Reported as [eclipse-ee4j/krazo#454](https://github.com/eclipse-ee4j/krazo/issues/454) and fixed by
-  [eclipse-ee4j/krazo#455](https://github.com/eclipse-ee4j/krazo/pull/455): Krazo now logs the failure
-  at `SEVERE`. The other 500s Krazo throws for mistakes in an application (no engine supports the
-  view, a `void` controller without `@View`, a view name that is `null`) had the same problem:
-  [eclipse-ee4j/krazo#456](https://github.com/eclipse-ee4j/krazo/issues/456), fixed by
-  [eclipse-ee4j/krazo#457](https://github.com/eclipse-ee4j/krazo/pull/457). Both fixes are in
-  `4.1.0-SNAPSHOT` from 9 December 2026 or later.
-  [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java) still answers with a
-  page that names the engine and the cause, and leaves the logging to Krazo.
-* The default Jinjava from krazo-jinja2 has no resource locator, so `{% extends %}` and
-  `{% include %}` don't work without a custom producer.
-* AsciiDoc: Asciidoctor reserves the `title` attribute, so the page title is exposed as `{page-title}`.
-* A `@Named("flash")` bean clashes with Mojarra's `flash` on GlassFish.
