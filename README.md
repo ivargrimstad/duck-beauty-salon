@@ -176,10 +176,13 @@ written into the document. Click a screenshot to see it full size.
   whitespace-only template text, including the single space in `${emoji} ${name}`, so the JSP
   pages showed "☁️Down Fluff-Up" and "since 1987.3 ducks". The JSP templates write `${' '}` there,
   and the smoke test now checks the home page of every engine for it.
-* **Render failures are silent.** Krazo wraps template errors in a 500 `ServerErrorException` and
-  nothing reaches the log. [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java)
-  logs the cause and shows a plain page. Reported as
-  [eclipse-ee4j/krazo#454](https://github.com/eclipse-ee4j/krazo/issues/454).
+* **Render failures were silent.** Krazo wrapped template errors in a 500 `ServerErrorException`
+  that carries no response body, so Jersey logged it only at `FINE` and nothing reached the log.
+  Reported as [eclipse-ee4j/krazo#454](https://github.com/eclipse-ee4j/krazo/issues/454) and fixed by
+  [eclipse-ee4j/krazo#455](https://github.com/eclipse-ee4j/krazo/pull/455): Krazo now logs the failure
+  at `SEVERE` (`4.1.0-SNAPSHOT` from 9 December 2026 or later).
+  [`RenderFailureMapper`](src/main/java/ducks/salon/web/RenderFailureMapper.java) still answers with a
+  page that names the engine and the cause.
 * The default Jinjava from krazo-jinja2 has no resource locator, so `{% extends %}` and
   `{% include %}` don't work without a custom producer.
 * AsciiDoc: Asciidoctor reserves the `title` attribute, so the page title is exposed as `{page-title}`.

@@ -3,6 +3,7 @@ package ducks.salon.web;
 import ducks.salon.engine.CurrentEngine;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.mvc.engine.ViewEngineException;
 import jakarta.ws.rs.ServerErrorException;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -13,9 +14,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * When a template breaks, Krazo wraps the cause in a 500 {@link ServerErrorException} and nothing
- * is logged. Since this app invites you to tinker with ten template languages, this mapper logs
- * the cause and answers with a plain page (no view engine involved: that might be what broke).
+ * When a template breaks, Krazo logs the cause and throws a 500 {@link ServerErrorException}.
+ * Since this app invites you to tinker with ten template languages, this mapper answers with a
+ * plain page that names the engine and the cause (no view engine involved: that might be what broke).
+ * Other 500s, which Krazo doesn't log, are logged here.
  */
 @Provider
 @ApplicationScoped
@@ -33,7 +35,9 @@ public class RenderFailureMapper implements ExceptionMapper<ServerErrorException
             cause = cause.getCause();
         }
         String engine = currentEngine.get().displayName();
-        LOG.log(Level.SEVERE, "Rendering with " + engine + " failed", exception);
+        if (!(exception.getCause() instanceof ViewEngineException)) {
+            LOG.log(Level.SEVERE, "Rendering with " + engine + " failed", exception);
+        }
         String html = """
                 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dropped the brush</title></head>
                 <body style="font-family:system-ui;max-width:46rem;margin:3rem auto;padding:0 1rem">
