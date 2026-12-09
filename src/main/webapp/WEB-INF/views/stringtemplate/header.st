@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026 Ivar Grimstad
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License v. 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * SPDX-License-Identifier: EPL-2.0
+ */
 header() ::= <<
 $! StringTemplate 4. Krazo only passes a page the attributes it declares as formal arguments.
    header() declares none: it sees the page's attributes through ST's dynamic scoping. !$

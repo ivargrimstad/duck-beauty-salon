@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026 Ivar Grimstad
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License v. 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * SPDX-License-Identifier: EPL-2.0
+ */
 book(title, salon, base, path, css, logo, nav, engine, engines, template, csrf, form, errors, errorList, speciesOptions, stylistOptions, treatmentOptions, slotOptions) ::= <<
 $header()$
 <h1>Book a preening session</h1>

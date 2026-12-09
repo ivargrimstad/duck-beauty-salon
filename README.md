@@ -150,3 +150,7 @@ written into the document. Click a screenshot to see it full size.
 | Configuring a Krazo extension | [`JinjavaConfiguration`](src/main/java/ducks/salon/engine/JinjavaConfiguration.java): a CDI `@Alternative` `@ViewEngineConfig` producer |
 
 ![Backstage](docs/backstage.png)
+
+## License
+
+[Eclipse Public License 2.0](LICENSE)

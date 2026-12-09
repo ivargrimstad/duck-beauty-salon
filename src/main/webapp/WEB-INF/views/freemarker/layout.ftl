@@ -1,4 +1,13 @@
 <#ftl output_format="HTML">
+<#--
+    Copyright (c) 2026 Ivar Grimstad
+
+    This program and the accompanying materials are made available under the
+    terms of the Eclipse Public License v. 2.0 which is available at
+    http://www.eclipse.org/legal/epl-2.0.
+
+    SPDX-License-Identifier: EPL-2.0
+-->
 <#-- Apache FreeMarker: the layout is a macro, pages call it with <@layout.page> and fill <#nested>.
      output_format="HTML" turns on auto-escaping for every ${...}. -->
 <#macro page>

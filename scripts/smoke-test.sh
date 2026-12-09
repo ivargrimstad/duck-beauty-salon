@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Ivar Grimstad
+#
+# This program and the accompanying materials are made available under the
+# terms of the Eclipse Public License v. 2.0 which is available at
+# http://www.eclipse.org/legal/epl-2.0.
+#
+# SPDX-License-Identifier: EPL-2.0
+
 # Renders every page with every view engine, then books a duck through each engine's form.
 # Usage: scripts/smoke-test.sh [base-url] (default http://localhost:8080/salon)
 set -u
