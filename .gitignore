@@ -3,4 +3,3 @@ server/
 .idea/
 *.iml
 .DS_Store
-.ci/

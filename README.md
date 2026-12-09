@@ -17,7 +17,7 @@ and switch between them at runtime with one click.
 |---|---|
 | Jakarta MVC API | `3.1.0-SNAPSHOT` (Central Portal snapshots) |
 | Eclipse Krazo (`krazo-jersey`, `krazo-core`) | `4.1.0-SNAPSHOT` (Central Portal snapshots) |
-| Krazo Extensions | `4.1.0-SNAPSHOT` (see *Building* below) |
+| Krazo Extensions | `4.1.0-SNAPSHOT` (Central Portal snapshots) |
 | Jakarta EE 12 APIs | REST 5.0.0-M1, CDI 5.0.0, Validation 4.0.0-M1, Servlet 6.2.0-M2, Tags 3.1.0-M2 |
 | Runtime | Eclipse GlassFish 9.0.0-M4 |
 | Java | 21 or newer (tested on 27) |
@@ -41,19 +41,7 @@ Then open <http://localhost:8080/salon/>. Stop the server with `server/glassfish
 `scripts/smoke-test.sh` renders every page with every engine and books a duck through each
 engine's form.
 GitHub Actions runs it on every push, on pull requests, and daily, since the snapshots underneath
-can change ([workflow](.github/workflows/smoke-test.yml)). The workflow builds Krazo Extensions
-from `main` first, then deploys to GlassFish and runs the smoke test.
-
-### Building
-
-Jakarta MVC and Krazo snapshots are published to the Central Portal snapshot repository, which the
-POM declares. **Krazo Extensions 4.1.0-SNAPSHOT is not published yet**, so install it locally
-first:
-
-```shell
-git clone https://github.com/eclipse-ee4j/krazo-extensions && cd krazo-extensions
-mvn install -DskipTests
-```
+can change ([workflow](.github/workflows/smoke-test.yml)).
 
 ## The challenge: switching engines at runtime
 

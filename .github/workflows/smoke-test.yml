@@ -32,16 +32,6 @@ jobs:
           java-version: "21"
           cache: maven
 
-      # Krazo Extensions 4.1.0-SNAPSHOT is not published yet, so build it from main.
-      - name: Check out Krazo Extensions
-        uses: actions/checkout@v7
-        with:
-          repository: eclipse-ee4j/krazo-extensions
-          path: .ci/krazo-extensions
-
-      - name: Install Krazo Extensions
-        run: mvn -B -U -ntp -Psnapshots install -DskipTests -pl '!testsuite' -f .ci/krazo-extensions/pom.xml
-
       # Builds the WAR, unpacks GlassFish 9 into ./server, removes its MVC/Krazo jars,
       # starts the domain and deploys the salon.
       - name: Build and deploy to GlassFish
